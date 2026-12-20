@@ -1,0 +1,64 @@
+/* Thanh điều hướng, chân trang và các trang phụ */
+.topnav { display: flex; gap: 22px; align-items: center; font-weight: 600; font-size: 15px; }
+.topnav a:hover, .foot a:hover { color: #ffd98a; }
+header { gap: 16px; flex-wrap: wrap; align-items: center; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; padding: 26px 20px 34px; font-size: 13px; color: #9aa3b5; border-top: 1px solid #ffffff18; }
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+.page { max-width: 880px; margin: 0 auto; padding: 32px 20px 56px; }
+.page.wide { max-width: 1280px; }
+.pt { font-size: 34px; font-weight: 800; margin: 0 0 10px; }
+.lead { color: #c9b98f; line-height: 1.6; margin: 0 0 18px; white-space: pre-line; }
+.sheet { background: linear-gradient(#e8d2a0, #d2b680); color: #2b2016; border-radius: 6px; box-shadow: 0 10px 22px #0008; font-family: "Courier New", monospace; }
+.sheet h1, .sheet h2 { font-weight: 800; }
+
+.typer { display: flex; gap: 12px; align-items: center; padding: 14px 18px; background: #14100c; border: 2px solid #c99a3a; border-radius: 8px; box-shadow: 0 0 24px #ffb34726; font-family: "Courier New", monospace; font-size: 18px; color: #ffe2a0; margin-bottom: 14px; }
+.typer input { flex: 1; background: none; border: 0; outline: 0; color: inherit; font: inherit; }
+.typer input::placeholder { color: #8b7a55; }
+.results, .people { list-style: none; margin: 0; padding: 0; }
+.results { display: grid; gap: 10px; }
+.hit { display: flex; gap: 16px; align-items: center; padding: 12px 16px; transition: translate 0.2s, filter 0.2s; }
+.hit:hover { translate: 6px 0; filter: brightness(1.08); }
+.hit i { flex: 0 0 74px; padding: 6px 0; text-align: center; color: #fff; font-style: normal; font-weight: 800; border-radius: 4px; font-size: 14px; }
+.hit span { display: flex; flex-direction: column; gap: 2px; }
+.hit small { color: #6d5432; }
+
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.person { padding: 22px 20px; display: flex; flex-direction: column; gap: 6px; }
+.person h2 { margin: 8px 0 0; font-size: 19px; }
+.person em { font-style: normal; color: #6d5432; font-size: 13px; }
+.person p { margin: 4px 0; line-height: 1.55; font-size: 14px; }
+.person a { color: #8c0f1a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.glyph { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; color: #f3e6c4; font: 800 26px Georgia, serif; box-shadow: inset 0 0 0 3px #e9c46a, 0 4px 8px #0006; }
+
+.doc, .form { padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; line-height: 1.65; }
+.doc h2 { font-size: 18px; margin: 8px 0 0; }
+.doc p { margin: 0; }
+.doc .btn { color: #fff; }
+.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.form select, .form textarea { padding: 10px 12px; border: 1px solid #a98c52; border-radius: 6px; background: #f6edd4; color: #2b2016; font: inherit; }
+.form .btn { align-self: flex-start; color: #fff; border: 0; cursor: inherit; }
+.msg { white-space: pre-line; background: #f6edd4; padding: 10px 12px; border-radius: 6px; margin: 0; font-size: 14px; }
+
+.lost { display: grid; place-items: center; min-height: 60vh; }
+.seal-box { padding: 40px 34px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; max-width: 520px; }
+.seal-box h1 { font-size: 28px; margin: 0; }
+.seal-box p { margin: 0; line-height: 1.6; }
+.seal-big { border: 5px double #b3121f; color: #b3121f; padding: 6px 22px; font: 800 30px "Courier New", monospace; rotate: -7deg; animation: slam 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.actions .btn { color: #fff; }
+
+.extras { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; line-height: 1.6; }
+.extras p { margin: 0; }
+
+@media (max-width: 760px) {
+  .topnav { width: 100%; overflow-x: auto; white-space: nowrap; gap: 18px; padding-bottom: 4px; }
+  .pt { font-size: 28px; }
+  .page { padding: 22px 16px 44px; }
+  .hit i { flex-basis: 62px; font-size: 13px; }
+}
+
+/* Nút bật tắt âm thanh */
+.soundbtn { position: fixed; right: 16px; bottom: 16px; z-index: 99990; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff0b8, #c99a3a 50%, #5a3c0e); box-shadow: 0 6px 12px #000a, inset 0 0 0 2px #2b1a04; }
+.soundbtn svg { width: 22px; height: 22px; }
+.soundbtn:hover { filter: brightness(1.12); }

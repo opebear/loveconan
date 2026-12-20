@@ -1,0 +1,18 @@
+export type Episode = {
+  id: string;
+  number: string;
+  title: string;
+  note: string;
+  youtubeId: string; // phần sau "v=" trong link YouTube
+  color: string;
+};
+
+// Số tập theo bản Nhật, hãy đối chiếu lại trước khi công bố
+export const episodes: Episode[] = [
+  { id: "1", number: "1", title: "Vụ án trên tàu lượn siêu tốc", note: "Shinichi bị teo nhỏ", youtubeId: "", color: "#8a2432" },
+  { id: "129", number: "129", title: "Cô gái đến từ Tổ chức", note: "Haibara Ai xuất hiện", youtubeId: "", color: "#2c4a7c" },
+  { id: "176", number: "176–178", title: "Tái ngộ Tổ chức Áo đen", note: "Lần theo dấu Gin", youtubeId: "", color: "#2f6150" },
+  { id: "345", number: "345", title: "Đối đầu Tổ chức Áo đen", note: "Đấu trí với Vermouth", youtubeId: "", color: "#6a3d7a" },
+  { id: "425", number: "425", title: "Black Impact", note: "Chạm tới ông trùm", youtubeId: "", color: "#8a5a24" },
+  { id: "491", number: "491–504", title: "Đỏ và đen", note: "FBI đối đầu Tổ chức", youtubeId: "", color: "#8a2432" },
+];
