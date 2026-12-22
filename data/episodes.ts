@@ -5,6 +5,7 @@ export type Episode = {
   note: string;
   youtubeId: string; // phần sau "v=" trong link YouTube
   color: string;
+  icon?: string; // biểu tượng trên thẻ, tên trong components/art.tsx
 };
 
 // Số tập theo bản Nhật, hãy đối chiếu lại trước khi công bố

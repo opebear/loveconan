@@ -1,6 +1,6 @@
 import FeedbackForm from "@/components/FeedbackForm";
 
-export const metadata = { title: "Báo lỗi và góp ý · Hồ sơ Áo Đen" };
+export const metadata = { title: "Báo lỗi và góp ý · LoveConan" };
 
 export default function Page() {
   return (

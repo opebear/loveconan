@@ -1,0 +1,106 @@
+"use client";
+import Link from "next/link";
+import { ArtDefs, Glider, Icon, RedThread, Skyline, Stars, ThreadPin } from "@/components/art";
+import { all } from "@/data/all";
+import { useProgress } from "@/components/progress";
+import "./Doors.css";
+
+// Hình trên từng cánh cửa; khung hình chung 236x686 (riêng Kid 496x686), cắt theo khung khi cửa co giãn
+const art: Record<string, React.ReactNode> = {
+  "ao-den": (
+    <svg viewBox="0 0 236 686" preserveAspectRatio="xMidYMin slice">
+      <rect width="236" height="686" fill="#131418" />
+      <circle cx="118" cy="230" r="200" fill="#3a2f29" />
+      <path d="M118 250q-44 0-50-60h100q-6 60-50 60z" fill="#08080a" />
+      <path d="M46 186q72-26 144 0l-30-8-8-62q-34-16-68 0l-8 62z" fill="#08080a" />
+      <path d="M10 560q10-250 108-300 98 50 108 300z" fill="#08080a" />
+      <path d="M118 262l-22 46 22 110 22-110z" fill="#2c2d33" />
+      <RedThread points={[[-5, 90], [60, 60], [190, 80], [245, 140]]} />
+      <RedThread points={[[-5, 450], [90, 490], [245, 420]]} />
+      <ThreadPin x={60} y={60} /><ThreadPin x={190} y={80} /><ThreadPin x={90} y={490} />
+    </svg>
+  ),
+  "kaito-kid": (
+    <svg viewBox="0 0 496 686" preserveAspectRatio="xMidYMin slice">
+      <rect width="496" height="686" fill="url(#lc-night)" />
+      <Stars w={496} h={400} n={70} />
+      <circle cx="300" cy="215" r="138" fill="url(#lc-moon)" />
+      <Glider x={265} y={215} s={1.5} />
+      <Skyline w={496} h={480} color="#0a1230" max={120} />
+      <rect y="479" width="496" height="210" fill="#0a1230" />
+    </svg>
+  ),
+  "tham-tu-nhi": (
+    <svg viewBox="0 0 236 686" preserveAspectRatio="xMidYMin slice">
+      <rect width="236" height="686" fill="#fbf5e1" />
+      <rect width="236" height="686" fill="url(#lc-grid)" />
+      <path d="M40 60Q200 90 170 180T60 300 150 420" fill="none" stroke="#e2574c" strokeWidth="6" strokeDasharray="4 15" strokeLinecap="round" />
+      <path d="M134 424l34 34M168 424l-34 34" stroke="#e2574c" strokeWidth="10" strokeLinecap="round" />
+      <circle cx="76" cy="190" r="42" fill="#f4b93a" />
+      <circle cx="76" cy="190" r="31" fill="#2f7d5f" />
+      <g transform="translate(55 169) scale(.68)" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" dangerouslySetInnerHTML={{ __html: '<circle cx="26" cy="26" r="17"/><path d="M39 39l17 17"/>' }} />
+      <g transform="translate(150 262)"><Icon name="tent" size={62} color="#2f7d5f" width={4} /></g>
+    </svg>
+  ),
+  "hattori-heiji": (
+    <svg viewBox="0 0 236 686" preserveAspectRatio="xMidYMin slice">
+      <rect width="236" height="686" fill="#b84a15" />
+      <rect width="236" height="686" fill="url(#lc-wave-o)" opacity=".45" />
+      <path d="M0 0H236V150L0 360z" fill="#16294f" />
+      <path d="M0 0H236V150L0 360z" fill="url(#lc-wave-b)" opacity=".6" />
+      <path d="M0 360L236 150" stroke="#fff6e2" strokeWidth="7" />
+      <text x="30" y="170" className="kanji" fontSize="112" fill="#fff6e2">東</text>
+      <text x="98" y="440" className="kanji" fontSize="112" fill="#fff6e2">西</text>
+      <rect y="550" width="236" height="136" fill="#8f2f08" />
+    </svg>
+  ),
+  "shinichi-ran": (
+    <svg viewBox="0 0 236 686" preserveAspectRatio="xMidYMin slice">
+      <rect width="236" height="686" fill="url(#lc-rose)" />
+      <g transform="rotate(-9 118 170)"><rect x="32" y="100" width="172" height="116" fill="#fffaf0" /><path d="M32 100l86 66 86-66" fill="none" stroke="#d9b0a6" strokeWidth="3" /></g>
+      <g transform="rotate(7 118 380)"><rect x="32" y="322" width="172" height="116" fill="#fffaf0" /><path d="M32 322l86 66 86-66" fill="none" stroke="#d9b0a6" strokeWidth="3" /></g>
+      <path d="M118 166C230 240 20 290 118 390" fill="none" stroke="#b3273f" strokeWidth="4" />
+      <circle cx="118" cy="166" r="13" fill="#b3273f" /><circle cx="118" cy="390" r="13" fill="#b3273f" />
+    </svg>
+  ),
+};
+
+const doors = [
+  { slug: "ao-den", title: ["Tổ chức", "Áo Đen"], line: "Lần theo sợi chỉ đỏ" },
+  { slug: "kaito-kid", title: ["Siêu trộm", "Kaito Kid"], line: "6 lá thư báo trước đang chờ bạn mở" },
+  { slug: "tham-tu-nhi", title: ["Đội Thám Tử", "Nhí"], line: "Đi tìm kho báu" },
+  { slug: "hattori-heiji", title: ["Hattori", "Heiji"], line: "Đông hay Tây giỏi hơn?" },
+  { slug: "shinichi-ran", title: ["Shinichi", "& Ran"], line: "Những điều chưa nói" },
+];
+
+export default function Doors() {
+  const { last } = useProgress();
+  const resume = last ? all.find((e) => e.id === last) : undefined;
+  return (
+    <main className="hub">
+      <ArtDefs />
+      <ul className="doors">
+        {doors.map((d) => (
+          <li key={d.slug} className={`door door-${d.slug}`}>
+            <Link href={`/ho-so/${d.slug}`}>
+              <span className="art" aria-hidden="true">{art[d.slug]}</span>
+              <span className="label">
+                <b>{d.title[0]}<br />{d.title[1]}</b>
+                <small>{d.line}</small>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <section className="hub-foot">
+        <h1>Hơn nghìn tập Conan.<br />Chọn một chuyện để theo.</h1>
+        {resume ? (
+          <Link href={`/xem/${resume.id}`} className="tile dark"><small>Đang xem dở</small><b>Tập {resume.number}: {resume.title}</b></Link>
+        ) : (
+          <div className="tile dark"><small>Đang xem dở</small><b>Chưa có tập nào. Bấm vào một cánh cửa để bắt đầu.</b></div>
+        )}
+        <Link href="/xem/1" className="tile gold"><small>Chưa xem bao giờ?</small><b>Bắt đầu với tập 1</b></Link>
+      </section>
+    </main>
+  );
+}

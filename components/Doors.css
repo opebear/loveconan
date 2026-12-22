@@ -1,0 +1,61 @@
+/* Cửa vào: 5 cánh cửa, cửa đang trỏ chuột mở rộng; khi không trỏ, cửa Kid mở sẵn */
+.hub { background: #0d0e12; }
+.doors { display: flex; height: max(540px, calc(100vh - 64px - 150px)); }
+.door { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); container-type: inline-size; }
+.doors:not(:hover):not(:focus-within) .door-kaito-kid, .door:hover, .door:focus-within { flex-grow: 2.1; }
+.door a { position: absolute; inset: 0; display: block; }
+.door a:focus-visible { outline: 3px solid #ffd98a; outline-offset: -6px; }
+.door .art, .door .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.door .art svg { transition: scale 0.6s ease; }
+.door:hover .art svg { scale: 1.04; }
+.label { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 clamp(18px, 7cqi, 32px) clamp(24px, 6cqi, 46px); display: flex; flex-direction: column; gap: 12px; }
+.label b { font-size: clamp(23px, 9.4cqi, 46px); line-height: 1.1; font-weight: 800; }
+.label small { font-size: clamp(13px, 3.4cqi, 17px); opacity: 0.92; }
+.door-ao-den .label { background: linear-gradient(#0000, #101115 45%); padding-top: 60px; color: #fff; }
+.door-kaito-kid .label { color: #fff; }
+.door-kaito-kid .label b { font-family: var(--font-play), Georgia, serif; }
+.door-tham-tu-nhi .label { color: #22324d; background: linear-gradient(#fbf5e100, #fbf5e1 40%); padding-top: 50px; }
+.door-hattori-heiji .label { color: #fff; background: linear-gradient(#8f2f0800, #8f2f08 38%); padding-top: 70px; }
+.door-shinichi-ran .label { color: #4a1826; }
+.door-shinichi-ran .label b { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+.kanji { font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "MS Mincho", serif; font-weight: 900; }
+
+.hub-foot { display: flex; align-items: center; gap: 24px; min-height: 150px; padding: 24px 36px; }
+.hub-foot h1 { flex: 0 0 470px; font-size: 30px; line-height: 1.25; font-weight: 800; }
+.tile { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border-radius: 8px; transition: filter 0.2s, translate 0.2s; }
+.tile small { font-size: 14px; }
+.tile b { font-size: 17px; }
+.tile.dark { background: #1b1d24; }
+.tile.dark small { color: #a9afbd; }
+.tile.gold { background: #e9c46a; color: #1b1506; }
+a.tile:hover { filter: brightness(1.1); translate: 0 -2px; }
+
+@media (max-width: 900px) {
+  .hub-foot { flex-wrap: wrap; }
+  .hub-foot h1 { flex-basis: 100%; font-size: 26px; }
+}
+@media (max-width: 640px) {
+  .doors { flex-direction: column; height: auto; }
+  .door { flex: none; height: 140px; container-type: normal; }
+  .door-kaito-kid { height: 200px; }
+  .door .art { left: auto; width: 46%; }
+  .door-kaito-kid .art { width: 58%; }
+  .door .art svg { transition: none; }
+  .door:hover .art svg { scale: 1; }
+  .label { padding: 0 18px 16px; gap: 6px; }
+  .label b { font-size: 22px; }
+  .door-kaito-kid .label b { font-size: 28px; }
+  .label small { font-size: 13px; }
+  .door-ao-den .label, .door-tham-tu-nhi .label, .door-hattori-heiji .label { background: none; padding-top: 0; }
+  .door-ao-den { background: #131418; }
+  .door-kaito-kid { background: #0e1c45; }
+  .door-tham-tu-nhi { background: #fbf5e1; }
+  .door-hattori-heiji { background: #b84a15; }
+  .door-shinichi-ran { background: #f3d3cd; }
+  .hub-foot { padding: 22px 16px 28px; gap: 12px; }
+  .hub-foot h1 { font-size: 23px; }
+  .tile { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door, .door .art svg, .tile { transition: none; }
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pin, PinDefs, Thread } from "@/components/Pin";
 import WatchExtras from "@/components/WatchExtras";
+import WatchProgress from "@/components/WatchProgress";
 import { cases, caseOfEpisode } from "@/data/cases";
 
 export function generateStaticParams() {
@@ -27,11 +28,12 @@ async function WatchContent({ params }: { params: Promise<{ tap: string }> }) {
             <iframe src={`https://www.youtube-nocookie.com/embed/${ep.youtubeId}`} title={ep.title}
               allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           ) : (
-            <p>Chưa có video. Điền youtubeId trong thư mục data</p>
+            <p>Video tập này đang được cập nhật.</p>
           )}
         </div>
         <h1>Tập {ep.number}: {ep.title}</h1>
         <nav>
+          <WatchProgress id={ep.id} />
           {i > 0 && <Link className="btn dark" href={`/xem/${episodes[i - 1].id}`}>Tập trước</Link>}
           {i < episodes.length - 1 && <Link className="btn blue" href={`/xem/${episodes[i + 1].id}`}>Tập tiếp theo</Link>}
         </nav>

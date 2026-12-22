@@ -5,21 +5,21 @@ export type CaseFile = {
 };
 
 // [mã riêng, số tập, tên, ghi chú] — youtubeId điền vào ô youtubeId khi có
-const make = (key: string, color: string, rows: [string, string, string][]): Episode[] =>
-  rows.map(([number, title, note]) => ({
-    id: `${key}-${parseInt(number)}`, number, title, note, color, youtubeId: "",
+const make = (key: string, color: string, rows: [string, string, string, string?][]): Episode[] =>
+  rows.map(([number, title, note, icon]) => ({
+    id: `${key}-${parseInt(number)}`, number, title, note, color, youtubeId: "", icon,
   }));
 
 export const cases: CaseFile[] = [
   { slug: "ao-den", name: "Áo Đen", title: "Lần theo sợi chỉ đỏ", subject: "Tổ chức Áo đen", note: ["Kẻ cầm đầu", "là ai?"], episodes },
   { slug: "kaito-kid", name: "Kaito Kid", title: "Truy tìm siêu trộm", subject: "Kaito Kid", note: ["Hắn biến mất", "cách nào?"],
     episodes: make("kid", "#2c4a7c", [
-      ["76", "Conan đối đầu Kaito Kid", "Lần chạm trán đầu tiên"],
-      ["219", "Cuộc hội ngộ thám tử", "Shinichi đấu Kid"],
-      ["356", "Đi bộ trên không", "Màn trình diễn kỳ diệu"],
-      ["469–470", "Kid và bốn kiệt tác", "Vụ trộm tranh"],
-      ["515", "Ảo thuật dịch chuyển", "Kid biến mất tức thì"],
-      ["537–538", "Kid và két sắt kiên cố", "Thử thách mở khóa"],
+      ["76", "Conan đối đầu Kaito Kid", "Lần chạm trán đầu tiên", "gem"],
+      ["219", "Cuộc hội ngộ thám tử", "Shinichi đấu Kid", "lens"],
+      ["356", "Đi bộ trên không", "Màn trình diễn kỳ diệu", "moon"],
+      ["469–470", "Kid và bốn kiệt tác", "Vụ trộm tranh", "frame"],
+      ["515", "Ảo thuật dịch chuyển", "Kid biến mất tức thì", "wand"],
+      ["537–538", "Kid và két sắt kiên cố", "Thử thách mở khóa", "vault"],
     ]) },
   { slug: "tham-tu-nhi", name: "Đội Thám Tử Nhí", title: "Nhật ký đội thám tử", subject: "Đội Thám Tử Nhí", note: ["Huy hiệu", "đã sẵn sàng!"],
     episodes: make("nhi", "#2f6150", [

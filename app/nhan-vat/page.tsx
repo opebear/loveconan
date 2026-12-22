@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { people } from "@/data/people";
 
-export const metadata = { title: "Nhân vật · Hồ sơ Áo Đen" };
+export const metadata = { title: "Nhân vật · LoveConan" };
 
 export default function Page() {
   return (

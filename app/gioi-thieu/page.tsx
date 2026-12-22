@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "Giới thiệu · Hồ sơ Áo Đen" };
+export const metadata = { title: "Giới thiệu · LoveConan" };
 
 export default function Page() {
   return (
@@ -8,7 +8,7 @@ export default function Page() {
       <h1 className="pt">Giới thiệu và thông báo</h1>
       <div className="sheet doc">
         <h2>Đây là web của người hâm mộ</h2>
-        <p>Hồ sơ Áo Đen là trang do fan tự làm, <b>không phải trang chính thức</b> và không liên kết với tác giả, nhà sản xuất hay đơn vị phát hành của bộ truyện.</p>
+        <p>LoveConan là trang do fan tự làm, <b>không phải trang chính thức</b> và không liên kết với tác giả, nhà sản xuất hay đơn vị phát hành của bộ truyện.</p>
         <h2>Về video</h2>
         <p>Trang không lưu trữ hay tải lên video. Các tập chỉ được nhúng từ kênh phát hành hợp pháp trên YouTube. Nếu một video không còn xem được, vui lòng báo để chúng tôi cập nhật.</p>
         <h2>Về nội dung</h2>

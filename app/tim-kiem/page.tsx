@@ -1,6 +1,6 @@
 import SearchBox from "@/components/SearchBox";
 
-export const metadata = { title: "Tìm hồ sơ · Hồ sơ Áo Đen" };
+export const metadata = { title: "Tìm hồ sơ · LoveConan" };
 
 export default function Page() {
   return (

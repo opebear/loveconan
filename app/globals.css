@@ -25,6 +25,10 @@ header {
 .btn.dark {
   background: #1c2334;
 }
+.btn.light {
+  background: #fbfaf5;
+  color: #14203f;
+}
 .btn.blue {
   background: #38d0ff;
   color: #04121a;

@@ -1,0 +1,57 @@
+/* Chuyên đề Kaito Kid: đêm trăng */
+.kid { position: relative; overflow: hidden; min-height: max(760px, calc(100vh - 64px)); padding: 40px 64px 70px; background: linear-gradient(#070d26, #1f3780 60%, #4a66b8); color: #fff; }
+.kid-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kid-moon { position: absolute; right: max(2vw, calc(50% - 680px)); top: -24px; width: min(560px, 40vw); pointer-events: none; }
+.kid-city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 300px; pointer-events: none; }
+.kid-intro { position: relative; max-width: 620px; }
+.kid-intro h1 { font: 800 clamp(52px, 6vw, 82px)/1.05 var(--font-play), Georgia, serif; }
+.kid-quote { font: italic 500 clamp(19px, 1.8vw, 25px)/1.5 var(--font-play), Georgia, serif; margin-top: 18px; color: #e6ebff; }
+.kid-intro > p:not(.kid-quote) { font-size: 17px; line-height: 1.6; margin-top: 16px; color: #cdd6f5; max-width: 480px; }
+.kid-cta { margin-top: 22px; background: #fbfaf5; color: #14203f; border: 0; transition: box-shadow 0.2s, translate 0.2s; }
+.kid-cta:hover, .kid-cta:focus-visible { translate: 0 -2px; box-shadow: 0 0 0 3px #ffd98a, 0 0 24px #ffd98a88; }
+
+/* Hàng thư */
+.kid-cards { position: relative; z-index: 2; display: flex; justify-content: center; gap: clamp(14px, 4.5vw, 68px); margin: 70px auto 0; max-width: 1320px; }
+.kc { flex: 0 0 162px; height: 226px; perspective: 900px; rotate: var(--t); transition: translate 0.3s, rotate 0.3s; }
+.kc:hover, .kc.open { translate: 0 -14px; rotate: 0deg; z-index: 3; }
+.kc-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1.1); }
+.kc.open .kc-inner { transform: rotateY(180deg); }
+.kc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px; padding: 14px; text-align: left; box-shadow: 0 18px 34px #0009; display: flex; flex-direction: column; }
+.kc-front { background: #fbfaf5; color: #14203f; border: 0; font: inherit; }
+.kc.next .kc-front { outline: 4px solid #ffd98a; }
+.kc-front:focus-visible { outline: 4px solid #ffd98a; outline-offset: 3px; }
+.kc-front i { font: 800 25px var(--font-play), Georgia, serif; font-style: normal; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+.kc-front b { font: 800 17px/1.2 var(--font-play), Georgia, serif; margin-top: auto; }
+.kc-front small { font-size: 12.5px; color: #51608a; margin-top: 5px; line-height: 1.3; }
+.kc-seen { position: absolute; right: 10px; top: 14px; font-size: 11px; font-weight: 700; color: #2f7d5f; border: 1.5px solid #2f7d5f; border-radius: 99px; padding: 1px 8px; rotate: 8deg; }
+.kc-back { transform: rotateY(180deg); background: #14203f; color: #fbfaf5; gap: 10px; border: 2px solid #ffd98a; }
+.kc-back em { padding-right: 26px; line-height: 1.35; font-style: normal; font-size: 11.5px; letter-spacing: 0.4px; color: #ffd98a; text-transform: uppercase; }
+.kc-back p { font: 500 14px/1.4 var(--font-play), Georgia, serif; }
+.kc-go { margin-top: auto; text-align: center; padding: 7px 0; border-radius: 6px; background: #fbfaf5; color: #14203f; font-weight: 700; font-size: 14px; }
+.kc-mark { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.kc-mark input { accent-color: #ffd98a; width: 15px; height: 15px; }
+.kc-close { position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; font-size: 20px; line-height: 1; color: #fbfaf5; }
+.kc-close:hover { background: #ffffff22; }
+.kc-go:focus-visible, .kc-close:focus-visible, .kc-mark input:focus-visible { outline: 2px solid #ffd98a; outline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .kid { padding: 30px 32px 60px; }
+  .kid-moon { width: 46vw; opacity: 0.85; }
+  .kid-cards { flex-wrap: wrap; gap: 26px; }
+}
+@media (max-width: 640px) {
+  .kid { padding: 24px 0 40px; min-height: 0; }
+  .kid-intro { padding: 230px 20px 0; }
+  .kid-moon { right: -10px; top: 0; width: 250px; opacity: 1; }
+  .kid-intro h1 { font-size: 44px; }
+  .kid-intro > p:not(.kid-quote) { font-size: 15px; }
+  .kid-cta { width: 100%; text-align: center; }
+  /* Điện thoại: vuốt ngang để lật từng lá thư */
+  .kid-cards { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; margin-top: 36px; padding: 20px calc(50% - 88px) 30px; scrollbar-width: none; }
+  .kc { flex: 0 0 176px; height: 250px; scroll-snap-align: center; rotate: 0deg; }
+  .kc:hover { translate: none; }
+  .kid-city { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc, .kc-inner, .kid-cta { transition: none; }
+}
