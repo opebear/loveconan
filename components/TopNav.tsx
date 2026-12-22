@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { cases, caseOfEpisode } from "@/data/cases";
 import { all } from "@/data/all";
 import { site } from "@/data/site";
@@ -15,11 +16,17 @@ export default function TopNav() {
   const { watched } = useProgress();
   const ids = new Set(all.map((e) => e.id));
   const seen = watched.filter((id) => ids.has(id)).length;
+  const nav = useRef<HTMLElement>(null);
+  // Điện thoại: menu cuộn ngang, tự đưa mục đang mở vào giữa
+  useEffect(() => {
+    const box = nav.current, on = box?.querySelector<HTMLElement>(".on");
+    if (box && on) box.scrollLeft = on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+  }, [path]);
 
   return (
     <header className="topbar" data-theme={current ?? "home"}>
       <Link href="/" className="brand">{site.name}</Link>
-      <nav className="topnav" aria-label="Chuyên đề">
+      <nav ref={nav} className="topnav" aria-label="Chuyên đề">
         {cases.map((c) => (
           <Link key={c.slug} href={`/ho-so/${c.slug}`} className={c.slug === current ? "on" : undefined} aria-current={c.slug === current ? "page" : undefined}>
             {c.name}

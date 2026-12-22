@@ -2,11 +2,17 @@
   "name": "loveconan",
   "version": "0.1.0",
   "private": true,
+  "description": "Thám tử lừng danh Conan theo 5 chuyên đề, web của người hâm mộ",
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "preview": "node scripts/preview.mjs",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "next": "16.5.2",

@@ -13,6 +13,22 @@ export const ICON: Record<string, string> = {
   wand: '<path d="M8 54L42 20M46 6v12M40 12h12M56 24v8M52 28h8"/>',
   vault: '<rect x="7" y="8" width="48" height="44" rx="3"/><circle cx="31" cy="30" r="12"/><path d="M31 12v36M13 30h36"/>',
   tent: '<path d="M31 8L5 52h52zM31 24L21 52h20z"/>',
+  pill: '<g transform="rotate(-35 31 31)"><rect x="8" y="20" width="46" height="22" rx="11"/><path d="M31 20v22"/></g>',
+  car: '<path d="M6 40h50v-9l-12-3-8-11H20l-7 11-7 3zM13 28h30"/><circle cx="17" cy="42" r="6"/><circle cx="45" cy="42" r="6"/>',
+  mask: '<path d="M6 20q25-9 50 0 0 24-15 24-7 0-10-9-3 9-10 9Q6 44 6 20z"/><path d="M15 27q6-4 11 2M47 27q-6-4-11 2"/>',
+  aim: '<circle cx="31" cy="31" r="19"/><circle cx="31" cy="31" r="8"/><path d="M31 4v16M31 42v16M4 31h16M42 31h16"/>',
+  duel: '<path d="M12 8l38 44M50 8L12 52M8 42l12 13M54 42L42 55"/>',
+  map: '<path d="M5 14l17-6 18 6 17-6v40l-17 6-18-6-17 6zM22 8v40M40 14v40"/>',
+  flag: '<path d="M14 56V8M14 10h38l-9 11 9 11H14"/>',
+  bolt: '<path d="M36 4L12 36h16l-4 24 26-34H34z"/>',
+  chest: '<path d="M7 28q0-16 14-16h20q14 0 14 16v24H7zM7 28h48M26 24h10v12H26z"/>',
+  house: '<path d="M6 30L31 8l25 22M13 26v28h36V26M26 54V38h10v16"/>',
+  bell: '<path d="M12 44q7-5 7-18a12 12 0 0 1 24 0q0 13 7 18zM26 50q5 6 10 0"/>',
+  clock: '<circle cx="31" cy="31" r="22"/><path d="M31 16v16l10 7"/>',
+  leaf: '<path d="M31 58V30M31 6l6 12 11-4-3 12 12 5-12 8 3 8-17-5-17 5 3-8-12-8 12-5-3-12 11 4z"/>',
+  city: '<path d="M6 56V30h12v26M18 56V12h14v44M32 56V24h12v32M44 56V36h12v20M25 12V4"/>',
+  door: '<rect x="15" y="6" width="32" height="50"/><circle cx="39" cy="32" r="2.5"/><path d="M6 56h50"/>',
+  note: '<circle cx="17" cy="47" r="8"/><circle cx="45" cy="41" r="8"/><path d="M25 47V14l28-6v33M25 24l28-6"/>',
 };
 
 export function Icon({ name, size = 48, color = "currentColor", width = 3 }: { name: string; size?: number; color?: string; width?: number }) {

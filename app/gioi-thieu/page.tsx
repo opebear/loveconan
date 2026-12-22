@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const metadata = { title: "Giới thiệu · LoveConan" };
+export const metadata = { title: "Giới thiệu" };
 
 export default function Page() {
   return (

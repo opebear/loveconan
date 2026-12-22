@@ -1,26 +1,37 @@
-import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Board from "@/components/Board";
+import DenBoard from "@/components/DenBoard";
+import HeijiBoard from "@/components/HeijiBoard";
 import KidBoard from "@/components/KidBoard";
+import NhiBoard from "@/components/NhiBoard";
+import RanBoard from "@/components/RanBoard";
 import { cases } from "@/data/cases";
 
-export function generateStaticParams() {
-  return cases.map((c) => ({ slug: c.slug }));
+type Props = { params: Promise<{ slug: string }> };
+
+// Mỗi chuyên đề một giao diện. Chuyên đề mới chưa có giao diện riêng thì tự dùng bảng điều tra chung (Board).
+const boards: Record<string, typeof DenBoard> = {
+  "ao-den": DenBoard,
+  "kaito-kid": KidBoard,
+  "tham-tu-nhi": NhiBoard,
+  "hattori-heiji": HeijiBoard,
+  "shinichi-ran": RanBoard,
+};
+
+export const dynamicParams = false;
+export const generateStaticParams = () => cases.map((c) => ({ slug: c.slug }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const file = cases.find((c) => c.slug === slug);
+  return file ? { title: file.name, description: `${file.title}: ${file.episodes.length} tập Thám tử lừng danh Conan về ${file.subject}, xem theo thứ tự.` } : {};
 }
 
-async function CaseContent({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CasePage({ params }: Props) {
   const { slug } = await params;
   const file = cases.find((c) => c.slug === slug);
   if (!file) notFound();
-  // Chuyên đề đã có giao diện riêng; các chuyên đề còn lại tạm dùng bảng điều tra chung
-  if (slug === "kaito-kid") return <KidBoard file={file} />;
-  return <main className="cork"><Board file={file} /></main>;
-}
-
-export default function CasePage({ params }: { params: Promise<{ slug: string }> }) {
-  return (
-    <Suspense fallback={null}>
-      <CaseContent params={params} />
-    </Suspense>
-  );
+  const Themed = boards[slug];
+  return Themed ? <Themed file={file} /> : <main className="cork"><Board file={file} /></main>;
 }

@@ -1,0 +1,51 @@
+/* Chuyên đề Shinichi & Ran: bưu thiếp, tem, một sợi chỉ */
+.ran { color: #4a1826; font-family: var(--font-lora), Georgia, serif; background: linear-gradient(135deg, #fbe9dc, #f1c5bd 55%, #c9737f); }
+.ran h1 { font-size: 62px; line-height: 1.1; font-weight: 600; }
+.ran-intro > p { margin-top: 22px; max-width: 350px; font-size: 19px; line-height: 1.65; }
+.ran-cta { margin-top: 26px; background: #9c1f38; color: #fff; transition: translate 0.2s, box-shadow 0.2s; }
+.ran-cta:hover, .ran-cta:focus-visible { translate: 0 -2px; box-shadow: 0 0 0 3px #fff, 0 10px 22px #9c1f3866; }
+.ran-hide { display: flex; gap: 12px; align-items: flex-start; max-width: 340px; margin-top: 44px; padding-top: 20px; border-top: 1px solid #9c1f3866; font-size: 17px; line-height: 1.6; }
+.ran-hide button { flex: 0 0 44px; height: 24px; margin-top: 2px; border: 0; border-radius: 12px; background: #8d6a70; position: relative; transition: background 0.2s; }
+.ran-hide button::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: translate 0.2s; }
+.ran-hide button[aria-checked="true"] { background: #9c1f38; }
+.ran-hide button[aria-checked="true"]::after { translate: 20px 0; }
+.ran-ask { font: 600 47px/1.3 var(--font-script), cursive; color: #9c1f38; text-align: center; }
+.ran-card a { position: relative; display: flex; flex-direction: column; min-height: 158px; padding: 16px; background: #fffaf0; color: #4a2430; box-shadow: 0 12px 24px #5a1a2a40; transition: translate 0.25s, scale 0.25s; }
+.ran-card a:hover, .ran-card a:focus-visible { translate: 0 -5px; scale: 1.04; }
+.ran-card.next a { outline: 3px solid #9c1f38; outline-offset: 3px; }
+.ran a:focus-visible, .ran button:focus-visible { outline: 3px solid #4a1826; outline-offset: 3px; }
+.ran-card i { font: 600 23px/1.3 var(--font-script), cursive; color: #b3273f; }
+.ran-card b { margin-top: 34px; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.ran-card small { font-size: 13.5px; color: #7a525d; }
+.ran-stamp { position: absolute; right: 13px; top: 13px; width: 52px; height: 62px; padding: 5px; background: #fff; outline: 2px dotted #d9b9b0; }
+.ran-stamp span { height: 100%; display: grid; place-items: center; background: #b3273f; }
+.ran-mark { position: absolute; right: 44px; top: 34px; padding: 3px 10px; border: 2px solid #2b3a63; border-radius: 99px; color: #2b3a63; background: #fffaf0d9; font: 700 12px/1.4 var(--font-lora), serif; rotate: -14deg; }
+
+@media (min-width: 1180px) {
+  .ran-thread, .ran-pins { position: absolute; inset: 0; overflow: visible; }
+  .ran-pins { z-index: 5; pointer-events: none; }
+  .ran-intro { position: absolute; left: 64px; top: 62px; width: 380px; }
+  .ran-ask { position: absolute; left: 710px; top: 336px; width: 340px; }
+  .ran-card { position: absolute; left: var(--x); top: var(--y); width: 262px; rotate: var(--r); }
+  .ran-card:hover, .ran-card:focus-within { z-index: 6; }
+}
+@media (max-width: 1179px) {
+  .ran { padding: 32px 24px 48px; }
+  .ran h1 { font-size: clamp(40px, 8vw, 56px); }
+  .ran-intro > p, .ran-hide { max-width: 520px; }
+  .ran-ask { margin: 34px 0 22px; font-size: 40px; }
+  .ran-cards { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); justify-content: center; gap: 30px 26px; }
+  .ran-card:nth-child(odd) { rotate: -1.6deg; }
+  .ran-card:nth-child(even) { rotate: 1.4deg; }
+}
+@media (max-width: 760px) {
+  .ran { padding: 24px 20px 40px; }
+  .ran-intro > p { font-size: 17px; margin-top: 14px; }
+  .ran-cta { display: block; text-align: center; }
+  .ran-hide { margin-top: 26px; font-size: 16px; }
+  .ran-cards { grid-template-columns: minmax(0, 320px); gap: 44px; }
+  .ran-cards::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 20px; width: 4px; margin-left: -2px; background: #b3273f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ran-cta, .ran-card a, .ran-hide button, .ran-hide button::after { transition: none; }
+}

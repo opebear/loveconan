@@ -1,0 +1,53 @@
+/* Chuyên đề Áo Đen: phòng tối, ảnh hồ sơ, chỉ đỏ */
+.den { color: #fff; background: radial-gradient(ellipse 90% 85% at 53% 42%, #54473a, #25211f 55%, #0a0a0c); }
+.den h1 { font: 700 66px/1.15 var(--font-oswald), Impact, sans-serif; text-transform: uppercase; }
+.den-intro > p { margin-top: 22px; font-size: 18px; line-height: 1.6; color: #d8cfbe; }
+.den-cta { margin-top: 28px; background: #b5121f; transition: box-shadow 0.2s, translate 0.2s; }
+.den-cta:hover, .den-cta:focus-visible { translate: 0 -2px; box-shadow: 0 0 0 3px #ff8a8f, 0 0 26px #ff3b4e88; }
+.den-file a { position: relative; display: block; padding: 10px 10px 14px; background: #d9cdb2; color: #1c1a17; box-shadow: 0 16px 30px #000b; transition: translate 0.25s, scale 0.25s; }
+.den-file a:hover, .den-file a:focus-visible { translate: 0 -6px; scale: 1.04; }
+.den-file a:focus-visible, .den-file.next a { outline: 3px solid #e8b34a; outline-offset: 3px; }
+.den-photo { height: 124px; display: grid; place-items: center; background: #16171b; }
+.den-file.seen .den-photo { background: radial-gradient(circle, #4b3a24, #16171b 78%); }
+.den-file em { display: block; margin-top: 9px; font: 600 13px var(--font-oswald), sans-serif; letter-spacing: 0.5px; text-transform: uppercase; color: #a3121f; }
+.den-file b { display: block; font-size: 15px; line-height: 1.3; }
+.den-file small { display: block; margin-top: 5px; font-size: 13px; color: #4d4333; }
+.den-redact { display: flex; gap: 5px; margin-top: 8px; }
+.den-redact i { height: 11px; width: 90px; background: #1c1a17; }
+.den-redact i + i { width: 60px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.den-live { stroke: #ff3344; stroke-width: 3.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease-in-out; filter: drop-shadow(0 0 5px #ff334499); }
+.den-live.on { stroke-dashoffset: 0; }
+.den-question { padding: 20px 22px; background: #d9cdb2; color: #1c1a17; box-shadow: 0 14px 26px #000a; }
+.den-question h2 { font: 600 23px/1.3 var(--font-oswald), sans-serif; }
+.den-question p { margin-top: 6px; font-size: 15px; line-height: 1.55; }
+.den-open { margin-top: 10px; padding: 9px 14px; font-size: 14px; background: #1c1a17; color: #f4e9cd; border: 0; }
+.den-open:hover, .den-open:focus-visible { background: #a3121f; }
+
+@media (min-width: 1180px) {
+  .den-intro { position: absolute; left: 44px; top: 66px; width: 345px; }
+  .den-file { position: absolute; left: var(--x); top: var(--y); width: 226px; rotate: var(--r); }
+  .den-file:hover, .den-file:focus-within { z-index: 6; }
+  .den-thread { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: visible; }
+  .den-question { position: absolute; left: 44px; bottom: 60px; width: 310px; rotate: -2deg; }
+}
+@media (max-width: 1179px) {
+  .den { padding: 32px 24px 44px; }
+  .den-intro { max-width: 560px; }
+  .den h1 { font-size: clamp(44px, 9vw, 60px); }
+  .den-files { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; margin-top: 40px; }
+  .den-file:nth-child(odd) { rotate: -1.4deg; }
+  .den-file:nth-child(even) { rotate: 1.2deg; }
+  .den-file::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -9px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c4101f 32%); box-shadow: 3px 5px 5px #0008; }
+  .den-file { position: relative; }
+  .den-question { max-width: 460px; margin: 44px auto 0; rotate: -1deg; }
+}
+@media (max-width: 760px) {
+  .den { padding: 24px 18px 36px; }
+  .den-cta { display: block; text-align: center; }
+  .den-files { grid-template-columns: 1fr; max-width: 300px; margin-inline: auto; gap: 34px; }
+  .den-files::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 20px; width: 4px; margin-left: -2px; background: #d3202e; box-shadow: 3px 6px 5px #0007; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .den-cta, .den-file a, .den-live { transition: none; }
+}
