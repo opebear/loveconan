@@ -10,16 +10,66 @@
 .w-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .player { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--screen); box-shadow: 0 18px 40px #0005; }
 .player iframe { width: 100%; height: 100%; border: 0; }
-.w-poster { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 16px; text-align: center; color: var(--art); background: radial-gradient(circle at 50% 42%, #ffffff1f, #0000 58%); }
-.w-poster p { color: #fff; }
-.w-head { display: flex; align-items: center; gap: 20px; }
-.w-head h1 { flex: 1; font-family: var(--head), "Be Vietnam Pro", sans-serif; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; font-weight: 700; font-variant-numeric: lining-nums; }
+.w-video { display: grid; gap: 12px; }
+.w-video .player { position: relative; scroll-margin: 12px; }
+.w-scene { position: absolute; inset: 0; width: 100%; height: 100%; transition: scale 0.6s ease; }
+.w-start { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; border: 0; background: #0000; }
+.w-label { display: flex; flex-direction: column; align-items: center; padding: 9px 24px 11px; border-radius: 8px; background: var(--paper); color: var(--pink); box-shadow: 0 10px 24px #0005; }
+.w-label b { font-size: clamp(17px, 1.6vw, 21px); font-weight: 800; }
+.w-label small { font-size: 14.5px; color: var(--pmute); }
+.w-play { display: grid; place-items: center; width: clamp(68px, 8vw, 104px); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #14161d; box-shadow: 0 0 0 10px #ffffff38, 0 14px 34px #0008; transition: scale 0.25s, box-shadow 0.25s; }
+.w-play svg { width: 54%; fill: currentColor; }
+.w-start:hover .w-play { scale: 1.07; box-shadow: 0 0 0 16px #ffffff38, 0 14px 34px #0008; }
+.player:has(.w-start:hover) .w-scene { scale: 1.03; }
+.watch .w-start:focus-visible { outline-offset: -6px; }
+.w-start:disabled .w-play { opacity: 0.4; }
+.w-source { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; font-size: 14.5px; color: var(--soft); }
+.w-source a { text-decoration: underline; text-underline-offset: 4px; }
+.w-source a:hover { color: var(--ink); }
+
+/* Dãy nút phần */
+.w-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.w-parts button { display: flex; flex-direction: column; gap: 1px; padding: 9px 14px 10px; border: 1.5px solid var(--line); border-radius: 8px; text-align: left; transition: background 0.2s; }
+.w-parts b { font-size: 15px; font-weight: 600; }
+.w-parts small { font-size: 13px; white-space: nowrap; color: var(--soft); }
+.w-parts button:hover { background: #8883; }
+.w-parts button[aria-pressed="true"] { background: var(--paper); color: var(--pink); border-color: var(--paper); box-shadow: 0 6px 16px #0003; }
+.w-parts button[aria-pressed="true"] small { color: var(--pmute); }
+.w-after, .w-guess { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; border-radius: 8px; background: var(--paper); color: var(--pink); }
+.w-after p { flex: 1 1 260px; }
+.w-after span { display: flex; flex-wrap: wrap; gap: 10px; }
+.w-after .btn:not(.ghost) { border: 0; background: var(--mark); color: #fff; }
+
+/* Câu đố Kaito Kid */
+.w-guess { gap: 14px 20px; padding: 20px 22px; }
+.w-guess h2 { flex-basis: 100%; font: 800 21px/1.3 var(--head), Georgia, serif; }
+.w-guess blockquote { flex-basis: 100%; padding: 12px 16px; border-radius: 6px; background: #14203f0f; font-size: 17px; overflow-wrap: anywhere; }
+.w-guess button:not(.btn) { padding: 6px 0; border: 0; font-weight: 700; color: var(--mark); text-decoration: underline; text-underline-offset: 4px; }
+.w-ways { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.w-ways label { position: relative; }
+.w-ways input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.w-ways span, .w-guess .w-ways button { display: block; padding: 8px 16px; border: 1.5px solid #14203f66; border-radius: 99px; font-size: 15px; font-weight: 600; color: var(--pink); text-decoration: none; transition: background 0.2s; }
+.w-ways label:hover span, .w-guess .w-ways button:hover { background: #14203f14; }
+.w-ways input:checked + span { background: var(--pink); border-color: var(--pink); color: #fff; }
+.w-ways input:focus-visible + span { outline: 3px solid var(--mark); outline-offset: 2px; }
+.w-seal { flex-basis: 100%; display: flex; gap: 10px; }
+.w-seal input { flex: 1; min-width: 0; padding: 10px 14px; border: 1.5px solid #14203f66; border-radius: 8px; background: #fff; }
+.w-seal .btn { background: var(--mark); color: #fff; border: 0; }
+.w-guess.sealed { flex-wrap: nowrap; }
+.w-guess.sealed div { flex: 1; }
+.w-guess.sealed button { flex: none; }
+.w-wax { flex: none; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%; background: radial-gradient(circle at 38% 32%, #d9424f, #a01a27 70%); color: #ffdfe1; font: italic 800 28px var(--head), Georgia, serif; box-shadow: inset 0 0 0 5px #8c1521, 0 5px 10px #0004; }
+.w-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 4px; }
+.w-no { font-size: 17px; font-weight: 800; color: var(--hot); }
+.w-no span { margin-left: 12px; font-size: 15px; font-weight: 400; color: var(--soft); }
+.w-head h1 { text-wrap: balance; font-family: var(--head), "Be Vietnam Pro", sans-serif; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; font-weight: 700; font-variant-numeric: lining-nums; }
 .w-head .btn { flex: none; border: 0; background: var(--paper); color: var(--pink); box-shadow: 0 0 0 1.5px var(--line); }
 .w-head .btn[aria-pressed="true"] { background: #23634b; color: #fff; }
 .w-spoiler { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 20px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--soft); }
 .w-spoiler button { flex: none; border: 0; padding: 4px 0; font-weight: 800; color: var(--hot); }
 .w-nav { display: flex; justify-content: space-between; gap: 24px; font-weight: 600; }
-.w-nav a { padding: 6px 0; }
+.w-nav a { padding: 6px 0; max-width: 48%; }
+.w-nav small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); }
 .w-nav a:last-child { text-align: right; }
 .w-nav a:hover, .w-spoiler button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .watch a:focus-visible, .watch button:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; border-radius: 4px; }
@@ -38,7 +88,7 @@
 .w-chips a:hover { background: #0000000f; }
 .w-list a { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--pline); font-size: 15px; line-height: 1.35; }
 .w-list li:last-child a { border-bottom: 0; }
-.w-list span { flex: 0 0 74px; font-variant-numeric: lining-nums; }
+.w-list span { flex: 0 0 80px; white-space: nowrap; font-variant-numeric: lining-nums; }
 .w-list b { flex: 1; font-weight: 400; }
 .w-list small { color: #23634b; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .w-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
@@ -51,15 +101,21 @@
 @media (max-width: 640px) {
   .watch { padding: 0 0 32px; gap: 24px; }
   .player { border-radius: 0; }
-  .w-poster { gap: 12px; }
-  .w-poster svg { width: 84px; height: 84px; }
-  .w-head, .w-spoiler, .w-nav { margin-inline: 16px; }
+  .w-head, .w-spoiler, .w-nav, .w-source, .w-parts, .w-after, .w-guess { margin-inline: 16px; }
+  .w-play { box-shadow: 0 0 0 7px #ffffff38; }
+  .w-start { gap: 16px; }
+  .w-label { padding: 5px 16px 7px; }
+  .w-parts { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); }
+  .w-parts button { padding: 8px 10px 9px; }
+  .w-guess.sealed { flex-wrap: wrap; }
+  .w-guess.sealed div { flex: 1 1 65%; }
+  .w-seal { flex-direction: column; }
   .w-head { flex-direction: column; align-items: stretch; gap: 14px; }
-  .w-head h1 { flex: none; }
   .w-spoiler { flex-direction: column; align-items: flex-start; gap: 6px; }
   .w-nav { font-size: 15px; }
   .w-sheet { margin-inline: 16px; padding: 22px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .watch { animation: none; }
+  .w-scene, .w-play { transition: none; }
 }

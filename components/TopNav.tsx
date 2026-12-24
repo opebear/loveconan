@@ -6,6 +6,7 @@ import { cases, caseOfEpisode } from "@/data/cases";
 import { all } from "@/data/all";
 import { site } from "@/data/site";
 import { useProgress } from "@/components/progress";
+import SoundToggle from "@/components/SoundToggle";
 import "./TopNav.css";
 
 // Thanh đầu trang chung: tên web, 5 chuyên đề, tiến độ xem. Màu thanh theo chuyên đề đang mở.
@@ -35,9 +36,10 @@ export default function TopNav() {
         <Link href="/nhan-vat" className={section === "nhan-vat" ? "on" : undefined}>Nhân vật</Link>
         <Link href="/tim-kiem" className={section === "tim-kiem" ? "on" : undefined}>Tìm kiếm</Link>
       </nav>
-      <span className="progress-pill" title="Số tập bạn đã đánh dấu xem, lưu trên trình duyệt này">
-        Đã xem {seen}/{all.length}
-      </span>
+      <Link href="/so-tham-tu" className="progress-pill" aria-current={section === "so-tham-tu" ? "page" : undefined} title="Các tập bạn đã xem, lưu trên trình duyệt này">
+        Sổ thám tử <b>{seen}/{all.length}</b>
+      </Link>
+      <SoundToggle />
     </header>
   );
 }

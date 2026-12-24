@@ -9,8 +9,12 @@
 .nhi-stop.seen .nhi-badge { color: #fff; background: var(--c); border: 0; box-shadow: 0 0 0 6px #fff, 0 6px 14px 5px #0003; animation: nhi-stick 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
 @keyframes nhi-stick { from { scale: 1.7; opacity: 0; } }
 .nhi-stop.next .nhi-badge { box-shadow: 0 0 0 7px #ffe27a; }
-.nhi-name { display: inline-block; padding: 0 6px; border-radius: 6px; background: #fbf5e1; }
-.nhi-name b { display: block; font-size: 17px; line-height: 1.25; font-weight: 700; }
+.nhi-name { display: block; line-height: 1.32; text-wrap: balance; }
+.nhi-name b, .nhi-name small span { padding: 1px 2px; border-radius: 4px; background: #fbf5e1; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.nhi-name small { display: block; }
+.nhi-name small span { display: inline-block; padding: 0 1px; }
+.nhi-name span, .nhi h1 span { white-space: nowrap; }
+.nhi-name b { font-size: 17px; font-weight: 700; }
 .nhi-name small { font-size: 14px; color: #4c5873; }
 .nhi-stop button { margin-top: 4px; padding: 3px 12px; border: 1.5px solid #22324d66; border-radius: 99px; background: #fffdf5; font-size: 13px; font-weight: 600; }
 .nhi-stop button:hover { background: #fff59d; }
@@ -34,7 +38,7 @@
 @media (min-width: 1180px) {
   .nhi-map { position: absolute; inset: 0; }
   .nhi-intro { position: absolute; left: 48px; top: 44px; width: 290px; }
-  .nhi-stop { position: absolute; left: var(--x); top: var(--y); width: 196px; }
+  .nhi-stop { position: absolute; left: var(--x); top: var(--y); width: 206px; }
   .nhi-memo { position: absolute; left: 48px; bottom: 40px; width: 296px; rotate: -2deg; }
   .nhi-cta { position: absolute; right: 100px; bottom: 48px; }
 }

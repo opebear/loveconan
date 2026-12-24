@@ -69,7 +69,7 @@ export default function NhiBoard({ file }: { file: CaseFile }) {
           </svg>
 
           <section className="nhi-intro">
-            <h1>Đội Thám Tử Nhí</h1>
+            <h1>Đội <span>Thám Tử Nhí</span></h1>
             <p>Đi theo dấu chân trên bản đồ. Xem xong một tập thì được dán một huy hiệu.</p>
           </section>
 
@@ -80,8 +80,8 @@ export default function NhiBoard({ file }: { file: CaseFile }) {
               return (
                 <li key={e.id} className={`nhi-stop${seen ? " seen" : ""}${e.id === next.id && !done ? " next" : ""}`} style={{ "--x": `${x}px`, "--y": `${y}px`, "--c": color, "--r": `${r}deg` } as React.CSSProperties}>
                   <Link href={`/xem/${e.id}`}>
-                    <span className="nhi-badge"><Icon name={e.icon ?? "lens"} size={56} width={3.6} /></span>
-                    <span className="nhi-name"><b>{e.title}</b><small>Tập {e.number}</small></span>
+                    <span className="nhi-badge"><Icon name={e.icon} size={56} width={3.6} /></span>
+                    <span className="nhi-name"><b>{e.title}</b><small><span>Tập {e.number},</span> <span>bản Nhật {e.jp}</span></small></span>
                   </Link>
                   <button type="button" aria-pressed={seen} onClick={() => stick(e.id, !seen)}>{seen ? "✓ Đã dán" : "Dán huy hiệu"}</button>
                 </li>

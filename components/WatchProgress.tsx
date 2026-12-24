@@ -8,7 +8,7 @@ export default function WatchProgress({ id }: { id: string }) {
   const seen = watched.includes(id);
   useEffect(() => { setLast(id); }, [id]);
   return (
-    <button type="button" className={`btn ${seen ? "dark" : "light"}`} aria-pressed={seen} onClick={() => setWatched(id, !seen)}>
+    <button type="button" className="btn" aria-pressed={seen} onClick={() => setWatched(id, !seen)}>
       {seen ? "✓ Đã xem" : "Đánh dấu đã xem"}
     </button>
   );

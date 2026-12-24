@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { byId } from "@/data/all";
 import { people } from "@/data/people";
 
 export const metadata = { title: "Nhân vật" };
@@ -7,18 +8,21 @@ export default function Page() {
   return (
     <main className="page wide">
       <h1 className="pt">Hồ sơ nhân vật</h1>
-      <p className="lead">Thông tin tóm lược do chúng tôi tự viết, không dùng hình ảnh chính thức. Ký hiệu chỉ để dễ nhận biết.</p>
+      <p className="lead">Mỗi người một thẻ, không tiết lộ diễn biến. Thông tin do chúng tôi tự viết, không dùng hình ảnh chính thức.</p>
       <ul className="people">
-        {people.map((p) => (
-          <li key={p.name} className="sheet person">
-            <span className="glyph" style={{ background: p.color }}>{p.glyph}</span>
+        {people.map((p) => {
+          const ep = p.first ? byId.get(p.first) : undefined;
+          return (
+          <li key={p.name} className="sheet person" style={{ "--c": p.color } as React.CSSProperties}>
+            <span className="glyph">{p.glyph}</span>
             <h2>{p.name}</h2>
             {p.alias && <em>{p.alias}</em>}
             <b>{p.role}</b>
             <p>{p.blurb}</p>
-            {p.first && <Link href={`/xem/${p.first.id}`}>Xuất hiện: {p.first.label} ▸</Link>}
+            {ep && <Link href={`/xem/${ep.id}`}>Gặp ở tập {ep.number}</Link>}
           </li>
-        ))}
+          );
+        })}
       </ul>
     </main>
   );

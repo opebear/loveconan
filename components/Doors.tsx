@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { ArtDefs, Glider, Icon, RedThread, Skyline, Stars, ThreadPin } from "@/components/art";
-import { all } from "@/data/all";
+import { byId } from "@/data/all";
+import { cases } from "@/data/cases";
 import { useProgress } from "@/components/progress";
 import "./Doors.css";
 
@@ -68,14 +69,16 @@ const art: Record<string, React.ReactNode> = {
 const doors = [
   { slug: "ao-den", title: ["Tổ chức", "Áo Đen"], line: "Lần theo sợi chỉ đỏ" },
   { slug: "kaito-kid", title: ["Siêu trộm", "Kaito Kid"], line: "6 lá thư báo trước đang chờ bạn mở" },
-  { slug: "tham-tu-nhi", title: ["Đội Thám Tử", "Nhí"], line: "Đi tìm kho báu" },
+  { slug: "tham-tu-nhi", title: ["Đội", "Thám Tử Nhí"], line: "Đi tìm kho báu" },
   { slug: "hattori-heiji", title: ["Hattori", "Heiji"], line: "Đông hay Tây giỏi hơn?" },
   { slug: "shinichi-ran", title: ["Shinichi", "& Ran"], line: "Những điều chưa nói" },
 ];
 
 export default function Doors() {
-  const { last } = useProgress();
-  const resume = last ? all.find((e) => e.id === last) : undefined;
+  const { last, parts, watched } = useProgress();
+  const resume = last ? byId.get(last) : undefined;
+  const part = resume ? Math.min(parts[resume.id] ?? 0, resume.parts.length - 1) + 1 : 0;
+  const eps = (slug: string) => cases.find((c) => c.slug === slug)?.episodes ?? [];
   return (
     <main className="hub">
       <ArtDefs />
@@ -87,17 +90,20 @@ export default function Doors() {
               <span className="label">
                 <b>{d.title[0]}<br />{d.title[1]}</b>
                 <small>{d.line}</small>
+                <span className="dots" role="img" aria-label={`Đã xem ${eps(d.slug).filter((e) => watched.includes(e.id)).length} trong ${eps(d.slug).length} tập`}>
+                  {eps(d.slug).map((e) => <i key={e.id} className={watched.includes(e.id) ? "on" : undefined} />)}
+                </span>
               </span>
             </Link>
           </li>
         ))}
       </ul>
       <section className="hub-foot">
-        <h1>Hơn nghìn tập Conan.<br />Chọn một chuyện để theo.</h1>
+        <h1>Hơn nghìn tập Conan. Chọn một chuyện để theo.</h1>
         {resume ? (
-          <Link href={`/xem/${resume.id}`} className="tile dark"><small>Đang xem dở</small><b>Tập {resume.number}: {resume.title}</b></Link>
+          <Link href={`/xem/${resume.id}`} className="tile dark"><small>Đang xem dở{resume.parts.length > 1 && `, phần ${part}/${resume.parts.length}`}</small><b>{resume.title}</b></Link>
         ) : (
-          <div className="tile dark"><small>Đang xem dở</small><b>Chưa có tập nào. Bấm vào một cánh cửa để bắt đầu.</b></div>
+          <Link href="/tim-kiem" className="tile dark"><small>Đã biết muốn xem gì?</small><b>Tìm theo tên hoặc số tập</b></Link>
         )}
         <Link href="/xem/1" className="tile gold"><small>Chưa xem bao giờ?</small><b>Bắt đầu với tập 1</b></Link>
       </section>

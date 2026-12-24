@@ -31,6 +31,8 @@
 .hei-line-up li:hover .hei-ticket { translate: 0 -5px; }
 .hei-ticket a { flex: 1; position: relative; display: flex; flex-direction: column; padding: 12px 16px 16px; }
 .hei-ticket i { font: 700 32px/1.35 var(--font-oswald), Impact, sans-serif; color: #b8410f; }
+.hei-jp { margin: -4px 0 8px; font-size: 13px; color: #6b4a2c; }
+.hei-ticket b, .hei-duel p { text-wrap: balance; }
 .hei-ticket b { font-size: 16px; line-height: 1.28; }
 .hei-ticket small { margin-top: auto; padding-top: 12px; font-size: 13px; color: #6b4a2c; }
 .hei-punch { position: absolute; right: 10px; top: 14px; padding: 1px 8px; border: 2px solid #2f7d5f; color: #23634b; font-size: 11px; font-weight: 800; text-transform: uppercase; rotate: 9deg; }
@@ -41,7 +43,7 @@
 .hei-stub button:hover { background: #0001; }
 .hei-stub .dong[aria-pressed="true"] { background: #16294f; color: #fff; }
 .hei-stub .tay[aria-pressed="true"] { background: #a83a0c; color: #fff; }
-.hei-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-right: 44px; } /* chừa chỗ nút âm thanh */
+.hei-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .hei-cta { background: #fff6e2; color: #8f2f08; transition: translate 0.2s, box-shadow 0.2s; }
 .hei-cta:hover, .hei-cta:focus-visible { translate: 0 -2px; box-shadow: 0 0 0 3px #ffd45e; }
 .hei a:focus-visible, .hei button:focus-visible { outline: 3px solid #ffd45e; outline-offset: -3px; }
@@ -70,7 +72,6 @@
   .hei-line-up li::before, .hei-line-up li:nth-child(n)::before { left: -34px; right: auto; top: -9px; bottom: -9px; width: 17px; height: auto; background: linear-gradient(#fff6e2, #fff6e2) 50% 0 / 5px 100% no-repeat, linear-gradient(#fff6e2 4px, #0000 0) 0 0 / 100% 22px no-repeat round; }
   .hei-line-up li::after { left: -26px; top: 26px; }
   .hei-stub button { height: 40px; }
-  .hei-foot { padding-right: 0; }
   .hei-foot p { width: 100%; padding: 8px 12px; border-radius: 6px; background: #0b1630; text-align: center; }
   .hei-foot .btn { width: 100%; text-align: center; }
 }

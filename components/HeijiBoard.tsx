@@ -51,6 +51,7 @@ export default function HeijiBoard({ file }: { file: CaseFile }) {
               <div className="hei-ticket">
                 <Link href={`/xem/${e.id}`}>
                   <i>{e.number}</i>
+                  <span className="hei-jp">Bản Nhật {e.jp}</span>
                   <b>{e.title}</b>
                   <small>{e.note}</small>
                   {seen && <span className="hei-punch">Đã soát</span>}

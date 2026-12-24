@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArtDefs, Glider, Icon, Skyline, Stars } from "@/components/art";
 import { play } from "@/components/sound";
+import { marks } from "@/components/KidGuess";
 import { setWatched, useProgress } from "@/components/progress";
 import type { CaseFile } from "@/data/cases";
 import "./KidBoard.css";
@@ -11,10 +12,12 @@ const tilt = [-6, -3, -1, 2, 4, 6];
 
 // Chuyên đề Kaito Kid: đêm trăng, mỗi tập là một lá thư báo trước, bấm để lật thư
 export default function KidBoard({ file }: { file: CaseFile }) {
-  const { watched } = useProgress();
+  const { watched, guesses } = useProgress();
   const [open, setOpen] = useState<string | null>(null);
   const eps = file.episodes;
   const next = eps.find((e) => !watched.includes(e.id)) ?? eps[0];
+  const score = (m: string) => eps.filter((e) => guesses[e.id]?.mark === m).length;
+  const won = score("trung"), near = score("gan"), lost = score("truot");
   const flip = (id: string) => { setOpen((o) => (o === id ? null : id)); play("rustle"); };
 
   return (
@@ -37,28 +40,31 @@ export default function KidBoard({ file }: { file: CaseFile }) {
       <section className="kid-intro">
         <h1>Kaito Kid</h1>
         <p className="kid-quote">“Khi trăng chạm nóc tháp, tôi sẽ đến<br />lấy thứ đẹp nhất trong thành phố.”</p>
-        <p>Mỗi tập là một lá thư báo trước. Lật thư để biết hắn nhắm vào thứ gì, rồi đoán cách hắn biến mất trước khi xem.</p>
+        <p>Mỗi tập là một lá thư báo trước. Lật thư, đoán cách hắn biến mất, niêm phong lời đoán rồi mới xem.</p>
         <button type="button" className="btn kid-cta" onClick={() => flip(next.id)}>
           {watched.includes(next.id) ? "Mở lá thư đầu tiên" : `Mở lá thư kế: tập ${next.number}`}
         </button>
+        {won + near + lost > 0 && <p className="kid-score" aria-label="Kết quả đoán"><b>{won}</b> đoán trúng <b>{near}</b> gần trúng <b>{lost}</b> Kid thắng</p>}
       </section>
 
       <ol className="kid-cards" aria-label="Các lá thư báo trước">
         {eps.map((e, i) => {
-          const seen = watched.includes(e.id), isOpen = open === e.id;
+          const seen = watched.includes(e.id), isOpen = open === e.id, guess = guesses[e.id];
           return (
             <li key={e.id} className={`kc${isOpen ? " open" : ""}${e.id === next.id && !seen ? " next" : ""}${seen ? " seen" : ""}`} style={{ "--t": `${tilt[i % tilt.length]}deg` } as React.CSSProperties}>
               <div className="kc-inner">
                 <button type="button" className="kc-face kc-front" onClick={() => flip(e.id)} aria-expanded={isOpen} aria-label={`Lá thư tập ${e.number}: ${e.title}. Bấm để lật`} tabIndex={isOpen ? -1 : 0}>
                   <i>{e.number}</i>
-                  <Icon name={e.icon ?? "gem"} size={50} color="#b3202e" />
+                  <span className="kc-jp">Bản Nhật {e.jp}</span>
+                  <Icon name={e.icon} size={44} color="#b3202e" />
                   <b>{e.title}</b>
                   <small>{e.note}</small>
                   {seen && <span className="kc-seen">Đã xem</span>}
                 </button>
                 <div className="kc-face kc-back" aria-hidden={!isOpen}>
                   <em>Thư báo trước<br />Tập {e.number}</em>
-                  <p>Mục tiêu đêm nay: <b>{e.note.toLowerCase()}</b>.</p>
+                  <p>{e.note}.</p>
+                  <p className="kc-guess">{guess?.mark ? marks[guess.mark] : guess ? "Lời đoán đã niêm phong" : seen ? "" : "Đoán cách Kid thoát trước khi xem nhé"}</p>
                   <Link href={`/xem/${e.id}`} className="kc-go" tabIndex={isOpen ? 0 : -1}>Xem tập ▸</Link>
                   <label className="kc-mark">
                     <input type="checkbox" checked={seen} onChange={(ev) => setWatched(e.id, ev.target.checked)} tabIndex={isOpen ? 0 : -1} /> Đã xem

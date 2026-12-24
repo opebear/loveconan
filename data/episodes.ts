@@ -1,20 +1,33 @@
+import { videos, type Part } from "./videos";
+
 export type Episode = {
   id: string;
-  number: string;
+  number: string; // số tập bản Việt (POPS), hiện to trên thẻ
+  jp: string; // số tập bản Nhật, hiện nhỏ bên cạnh
   title: string;
   note: string;
-  youtubeId: string; // phần sau "v=" trong link YouTube
   color: string;
-  icon?: string; // biểu tượng trên thẻ, tên trong components/art.tsx
+  icon: string; // biểu tượng trên thẻ, tên trong components/art.tsx
   teaser?: string; // dòng thay cho ghi chú khi người xem bật "Giấu tình tiết"
+  parts: Part[]; // video từng phần, xem data/videos.ts
+  seconds: number; // tổng thời lượng các phần
 };
 
-// Số tập theo bản Nhật, hãy đối chiếu lại trước khi công bố
-export const episodes: Episode[] = [
-  { id: "1", number: "1", title: "Vụ án trên tàu lượn siêu tốc", note: "Shinichi bị teo nhỏ", youtubeId: "", color: "#8a2432", icon: "rail" },
-  { id: "129", number: "129", title: "Cô gái đến từ Tổ chức", note: "Haibara Ai xuất hiện", youtubeId: "", color: "#2c4a7c", icon: "pill" },
-  { id: "176", number: "176–178", title: "Tái ngộ Tổ chức Áo đen", note: "Lần theo dấu Gin", youtubeId: "", color: "#2f6150", icon: "car" },
-  { id: "345", number: "345", title: "Đối đầu Tổ chức Áo đen", note: "Đấu trí với Vermouth", youtubeId: "", color: "#6a3d7a", icon: "mask" },
-  { id: "425", number: "425", title: "Black Impact", note: "Chạm tới ông trùm", youtubeId: "", color: "#8a5a24", icon: "aim" },
-  { id: "491", number: "491–504", title: "Đỏ và đen", note: "FBI đối đầu Tổ chức", youtubeId: "", color: "#8a2432", icon: "duel" },
-];
+// [số tập Nhật, tên, ghi chú, biểu tượng, dòng thay ghi chú khi giấu tình tiết]
+export type Row = [jp: string, title: string, note: string, icon: string, teaser?: string];
+
+// Mã tập = tiền tố chuyên đề + số tập Nhật đầu tiên, ví dụ "kid-76". Số tập Việt suy ra từ data/videos.ts.
+export const make = (prefix: string, color: string, rows: Row[]): Episode[] =>
+  rows.map(([jp, title, note, icon, teaser]) => {
+    const id = `${prefix}${parseInt(jp)}`;
+    const parts = videos[id] ?? [];
+    const vn = parts.flatMap(([n]) => n.split("–"));
+    const number = vn.length === 0 ? jp : vn.length === 1 ? vn[0] : `${vn[0]}–${vn[vn.length - 1]}`;
+    return { id, number, jp, title, note, color, icon, teaser, parts, seconds: parts.reduce((s, [, , m]) => s + m, 0) };
+  });
+
+// Giây thành chữ, chỉ làm tròn khi hiện: 6165 -> "1 giờ 43 phút"
+export const duration = (seconds: number) => {
+  const m = Math.round(seconds / 60);
+  return [m >= 60 && `${Math.floor(m / 60)} giờ`, m % 60 > 0 && `${m % 60} phút`].filter(Boolean).join(" ") || "0 phút";
+};

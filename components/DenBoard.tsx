@@ -49,8 +49,8 @@ export default function DenBoard({ file }: { file: CaseFile }) {
               return (
                 <li key={e.id} className={`den-file${seen[i] ? " seen" : ""}${e.id === next.id && !done ? " next" : ""}`} style={{ "--x": `${x}px`, "--y": `${y}px`, "--r": `${r}deg` } as React.CSSProperties}>
                   <Link href={`/xem/${e.id}`} onClick={() => play("rustle")}>
-                    <span className="den-photo"><Icon name={e.icon ?? "lens"} size={76} color={seen[i] ? "#e9dcc0" : "#a39a87"} width={2.6} /></span>
-                    <em>Tập {e.number}{seen[i] && " (đã xem)"}</em>
+                    <span className="den-photo">{seen[i] && <span className="den-tick">Đã xem</span>}<Icon name={e.icon} size={76} color={seen[i] ? "#e9dcc0" : "#a39a87"} width={2.6} /></span>
+                    <em>Tập {e.number} <span>Bản Nhật {e.jp}</span></em>
                     <b>{e.title}</b>
                     {seen[i] ? <small>Manh mối: {e.note}</small> : <span className="den-redact"><i /><i /><span className="sr">Manh mối đang bị bôi đen</span></span>}
                   </Link>

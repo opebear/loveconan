@@ -33,7 +33,7 @@ export default function FeedbackForm() {
       <label>Nội dung
         <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder="Mô tả ngắn điều bạn muốn báo..." required />
       </label>
-      <button className="btn" type="submit">Tạo thư góp ý</button>
+      <button className="btn gold" type="submit">Tạo thư góp ý</button>
       {msg && <p className="msg">{msg}</p>}
     </form>
   );

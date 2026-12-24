@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import TopNav from "@/components/TopNav";
 import ClickBurst from "@/components/ClickBurst";
 import PageFlash from "@/components/PageFlash";
-import SoundToggle from "@/components/SoundToggle";
+import Pwa from "@/components/Pwa";
 import { base, themeFonts } from "@/components/fonts";
 import { site } from "@/data/site";
 import "@/components/Site.css";
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+export const viewport: Viewport = { themeColor: "#0d0e12" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning>
@@ -27,13 +29,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TopNav />
         {children}
         <footer className="foot">
-          <span>Web của người hâm mộ, không chính thức. Video nhúng từ kênh phát hành hợp pháp.</span>
+          <span>Web của người hâm mộ, không chính thức. Video nhúng từ kênh <a href="https://www.youtube.com/@POPSAnime" target="_blank" rel="noreferrer">POPS Anime</a>.</span>
+          <Link href="/so-tham-tu">Sổ thám tử</Link>
           <Link href="/gioi-thieu">Giới thiệu</Link>
           <Link href="/gop-y">Báo lỗi / góp ý</Link>
         </footer>
         <ClickBurst />
         <PageFlash />
-        <SoundToggle />
+        <Pwa />
       </body>
     </html>
   );

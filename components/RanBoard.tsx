@@ -47,7 +47,8 @@ export default function RanBoard({ file }: { file: CaseFile }) {
                 <li key={e.id} className={`ran-card${seen ? " seen" : ""}${e.id === next.id && !done ? " next" : ""}`} style={{ "--x": `${x}px`, "--y": `${y}px`, "--r": `${r}deg` } as React.CSSProperties}>
                   <Link href={`/xem/${e.id}`} onClick={() => play("rustle")}>
                     <i>Tập {e.number}</i>
-                    <span className="ran-stamp"><span><Icon name={e.icon ?? "bell"} size={32} color="#fff" width={3.6} /></span></span>
+                    <span className="ran-jp">Bản Nhật {e.jp}</span>
+                    <span className="ran-stamp"><span><Icon name={e.icon} size={32} color="#fff" width={3.6} /></span></span>
                     {seen && <span className="ran-mark">Đã xem</span>}
                     <b>{e.title}</b>
                     <small>{hide && !seen ? e.teaser ?? "Đang giấu" : e.note}</small>
