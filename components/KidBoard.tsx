@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArtDefs, Glider, Icon, Skyline, Stars } from "@/components/art";
+import { ArtDefs, Glider, Skyline, Stars } from "@/components/art";
+import Scene from "@/components/Scene";
 import { play } from "@/components/sound";
 import { marks } from "@/components/KidGuess";
 import { setWatched, useProgress } from "@/components/progress";
@@ -54,9 +55,9 @@ export default function KidBoard({ file }: { file: CaseFile }) {
             <li key={e.id} className={`kc${isOpen ? " open" : ""}${e.id === next.id && !seen ? " next" : ""}${seen ? " seen" : ""}`} style={{ "--t": `${tilt[i % tilt.length]}deg` } as React.CSSProperties}>
               <div className="kc-inner">
                 <button type="button" className="kc-face kc-front" onClick={() => flip(e.id)} aria-expanded={isOpen} aria-label={`Lá thư tập ${e.number}: ${e.title}. Bấm để lật`} tabIndex={isOpen ? -1 : 0}>
+                  <span className="kc-pic"><Scene id={e.id} /></span>
                   <i>{e.number}</i>
                   <span className="kc-jp">Bản Nhật {e.jp}</span>
-                  <Icon name={e.icon} size={44} color="#b3202e" />
                   <b>{e.title}</b>
                   <small>{e.note}</small>
                   {seen && <span className="kc-seen">Đã xem</span>}

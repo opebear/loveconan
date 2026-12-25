@@ -74,8 +74,8 @@ const scenes: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function Poster({ id, theme }: { id: string; theme: string }) {
-  if (hasScene(id)) return <Scene id={id} live className="w-scene" />;
+export default function Poster({ id, theme, alt }: { id: string; theme: string; alt: string }) {
+  if (hasScene(id)) return <Scene id={id} live className="w-scene" alt={alt} />;
   return (
     <>
       <ArtDefs />

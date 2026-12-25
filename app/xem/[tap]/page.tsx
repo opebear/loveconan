@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EpisodeList from "@/components/EpisodeList";
+import JsonLd from "@/components/JsonLd";
 import KidGuess from "@/components/KidGuess";
 import Player from "@/components/Player";
 import Poster from "@/components/Poster";
@@ -11,6 +12,7 @@ import { byId } from "@/data/all";
 import { cases, caseOfEpisode } from "@/data/cases";
 import { duration } from "@/data/episodes";
 import { people } from "@/data/people";
+import { episodeData, episodeMeta } from "@/data/seo";
 import "@/components/Watch.css";
 
 type Props = { params: Promise<{ tap: string }> };
@@ -21,7 +23,7 @@ export const generateStaticParams = () => cases.flatMap((c) => c.episodes.map((e
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tap } = await params;
   const file = caseOfEpisode(tap), ep = file?.episodes.find((e) => e.id === tap);
-  return file && ep ? { title: `Tập ${ep.number}: ${ep.title}`, description: `Xem tập ${ep.number} Thám tử lừng danh Conan (bản Nhật ${ep.jp}), chuyên đề ${file.name}.` } : {};
+  return file && ep ? episodeMeta(file, ep) : {};
 }
 
 export default async function Watch({ params }: Props) {
@@ -36,8 +38,9 @@ export default async function Watch({ params }: Props) {
 
   return (
     <main className="watch" data-theme={file.slug}>
+      <JsonLd data={episodeData(file, ep)} />
       <div className="w-main">
-        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster id={ep.id} theme={file.slug} /></Player>
+        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster id={ep.id} theme={file.slug} alt={`Hình minh họa tập ${ep.number}: ${ep.title}`} /></Player>
         <div className="w-head">
           <div>
             <p className="w-no">Tập {ep.number} <span>Bản Nhật {ep.jp}</span></p>

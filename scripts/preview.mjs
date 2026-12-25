@@ -7,7 +7,7 @@ import { extname, join, normalize, sep } from "node:path";
 const root = join(import.meta.dirname, "..", "out");
 const base = process.env.PAGES_BASE_PATH ?? "";
 const port = Number(process.env.PORT ?? 3000);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".woff2": "font/woff2" };
 // Bản dựng trên Windows đặt tệp nạp trước vào thư mục con (__next.xem/$d$tap/__PAGE__.txt), trên Linux thì nối bằng dấu chấm
 const windowsSegment = (p) => p.replace(/__next\.(?!_)(.+)\.txt$/, (_, s) => `__next.${s.replaceAll(".", "/")}.txt`);
 const isFile = (p) => existsSync(p) && statSync(p).isFile();

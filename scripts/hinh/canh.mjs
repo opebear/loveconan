@@ -1,4 +1,4 @@
-// Mỗi tập một cảnh, khung 1600x900. Không vẽ mặt nhân vật, không chép khung hình phim. Giữa khung chừa chỗ cho nút phát.
+// Sáu cảnh chuyên đề Haibara Ai. Quy ước chung cho mọi cảnh: mỗi tập một cảnh, khung 1600x900. Không vẽ mặt nhân vật, không chép khung hình phim. Giữa khung chừa chỗ cho nút phát.
 import { R, f, lg, rg, dots, pine, rows, roi, toi } from "./but.mjs";
 
 const lop=()=>{ // 1. Lớp học cuối chiều, cái tên mới trên bảng, một chiếc cặp đỏ

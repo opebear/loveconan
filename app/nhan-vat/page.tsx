@@ -2,8 +2,9 @@ import Link from "next/link";
 import { inlineArt } from "@/components/inlineArt";
 import { byId } from "@/data/all";
 import { people } from "@/data/people";
+import { pageMeta } from "@/data/seo";
 
-export const metadata = { title: "Nhân vật" };
+export const metadata = pageMeta({ title: "Nhân vật Thám tử lừng danh Conan và tập nên xem", description: `Hồ sơ ngắn, không tiết lộ diễn biến: ${people.map((p) => p.name).join(", ")}, kèm tập nên xem để gặp từng người.`, path: "/nhan-vat" });
 
 export default function Page() {
   return (

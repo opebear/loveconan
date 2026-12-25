@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { pageMeta } from "@/data/seo";
 
-export const metadata = { title: "Giới thiệu" };
+export const metadata = pageMeta({ title: "Giới thiệu", description: "LoveConan là web của người hâm mộ Thám tử lừng danh Conan, không chính thức. Video nhúng từ kênh POPS Anime, tiến độ xem chỉ lưu trên máy của bạn.", path: "/gioi-thieu" });
 
 export default function Page() {
   return (
