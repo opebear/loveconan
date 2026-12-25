@@ -14,16 +14,24 @@
 .dots { display: flex; gap: 7px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; opacity: 0.6; }
 .dots .on { background: currentColor; opacity: 1; }
-.door-ao-den .label { background: linear-gradient(#0000, #101115 45%); padding-top: 60px; color: #fff; }
-.door-kaito-kid .label { color: #fff; }
+.door-ao-den .label { background: linear-gradient(#0b0b0d00, #0b0b0d 45%); padding-top: 60px; color: #fff; }
+.door-kaito-kid .label { color: #fff; background: linear-gradient(#0a123000, #0a1230 44%); padding-top: 70px; }
 .door-kaito-kid .label b { font-family: var(--font-play), Georgia, serif; }
-.door-tham-tu-nhi .label { color: #22324d; background: linear-gradient(#fbf5e100, #fbf5e1 40%); padding-top: 50px; }
-.door-hattori-heiji .label { color: #fff; background: linear-gradient(#8f2f0800, #8f2f08 38%); padding-top: 70px; }
-.door-shinichi-ran .label { color: #4a1826; }
+.door-tham-tu-nhi .label { color: #22324d; background: linear-gradient(#f3e4bc00, #f3e4bc 46%); padding-top: 50px; }
+.door-hattori-heiji .label { color: #fff; background: linear-gradient(#8f2f0800, #8f2f08 46%); padding-top: 70px; }
+.door-shinichi-ran .label { color: #4a1826; background: linear-gradient(#eab0aa00, #eab0aa 58%); padding-top: 60px; }
 .door-shinichi-ran .label b { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
 .door-haibara-ai .label { color: #33264a; background: linear-gradient(#eee9f500, #eee9f5 30%); padding-top: 56px; }
 .door-haibara-ai .label b { font-family: var(--font-josefin), sans-serif; font-weight: 700; }
 .kanji { font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "MS Mincho", serif; font-weight: 900; }
+
+/* Chuyển động nhẹ, chỉ ở cánh cửa đang mở */
+.door:is(:hover, :focus-within) .fx-glide, .doors:not(:hover):not(:focus-within) .door-kaito-kid .fx-glide { animation: door-glide 7s ease-in-out infinite alternate; }
+.door:is(:hover, :focus-within) .fx-smoke { animation: door-smoke 6s ease-in-out infinite alternate; }
+.door:is(:hover, :focus-within) .fx-wheel { animation: door-wheel 90s linear infinite; }
+@keyframes door-glide { to { translate: -26px 16px; } }
+@keyframes door-smoke { to { transform: translate(-10px, -9px); } }
+@keyframes door-wheel { to { transform: rotate(360deg); } }
 
 .hub-foot { display: flex; align-items: center; gap: 24px; min-height: 150px; padding: 24px 36px; }
 .hub-foot h1 { flex: 0 0 440px; text-wrap: balance; font-size: 30px; line-height: 1.25; font-weight: 800; }
@@ -48,26 +56,26 @@ a.tile:hover { filter: brightness(1.1); translate: 0 -2px; }
   .doors { flex-direction: column; height: auto; }
   .door { flex: none; height: 140px; container-type: normal; }
   .door-kaito-kid { height: 200px; }
-  .door .art { left: auto; width: 46%; }
-  .door-kaito-kid .art { width: 58%; }
+  .door .art { left: auto; width: 54%; -webkit-mask: linear-gradient(90deg, #0000, #000 26%); mask: linear-gradient(90deg, #0000, #000 26%); }
   .door .art svg { transition: none; }
   .door:hover .art svg { scale: 1; }
   .label { padding: 0 18px 16px; gap: 6px; }
   .label b { font-size: 22px; }
   .door-kaito-kid .label b { font-size: 28px; }
-  .label small { font-size: 13px; }
-  .door-ao-den .label, .door-tham-tu-nhi .label, .door-hattori-heiji .label, .door-haibara-ai .label { background: none; padding-top: 0; }
-  .door-ao-den { background: #131418; }
+  .label small { font-size: 13px; max-width: 160px; }
+  .door .label { background: none; padding-top: 0; }
+  .door-haibara-ai .label { color: #fff; }
+  .door-ao-den { background: #0b0b0d; }
   .door-kaito-kid { background: #0e1c45; }
-  .door-tham-tu-nhi { background: #fbf5e1; }
-  .door-hattori-heiji { background: #b84a15; }
-  .door-shinichi-ran { background: #f3d3cd; }
-  .door-haibara-ai { background: #eee9f5; }
-  .door-haibara-ai .art svg { overflow: visible; translate: 0 -112px; }
+  .door-tham-tu-nhi { background: #f3e4bc; }
+  .door-hattori-heiji { background: #8f2f08; }
+  .door-shinichi-ran { background: #eab0aa; }
+  .door-haibara-ai { background: #2c2440; }
   .hub-foot { padding: 22px 16px 28px; gap: 12px; }
   .hub-foot h1 { font-size: 23px; }
   .tile { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .door, .door .art svg, .tile { transition: none; }
+  .doors .art [class^="fx-"] { animation: none !important; }
 }

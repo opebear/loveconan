@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { inlineArt } from "@/components/inlineArt";
 import { byId } from "@/data/all";
 import { people } from "@/data/people";
 
@@ -14,7 +15,7 @@ export default function Page() {
           const ep = p.first ? byId.get(p.first) : undefined;
           return (
           <li key={p.name} className="sheet person" style={{ "--c": p.color } as React.CSSProperties}>
-            <span className="glyph">{p.glyph}</span>
+            <div className="person-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: inlineArt(`vat/${p.art}`) }} />
             <h2>{p.name}</h2>
             {p.alias && <em>{p.alias}</em>}
             <b>{p.role}</b>

@@ -12,6 +12,7 @@
     "preview": "node scripts/preview.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "ve-hinh": "node scripts/ve-hinh.mjs",
     "kiem-video": "node scripts/kiem-video.mjs",
     "check": "npm run lint && npm run typecheck && npm run build"
   },

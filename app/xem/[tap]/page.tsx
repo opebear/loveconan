@@ -37,7 +37,7 @@ export default async function Watch({ params }: Props) {
   return (
     <main className="watch" data-theme={file.slug}>
       <div className="w-main">
-        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster theme={file.slug} /></Player>
+        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster id={ep.id} theme={file.slug} /></Player>
         <div className="w-head">
           <div>
             <p className="w-no">Tập {ep.number} <span>Bản Nhật {ep.jp}</span></p>

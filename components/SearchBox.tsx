@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/art";
+import Scene, { hasScene } from "@/components/Scene";
 import { useProgress } from "@/components/progress";
 import { all, norm } from "@/data/all";
 import { cases } from "@/data/cases";
@@ -43,7 +44,7 @@ export default function SearchBox() {
         {list.map((e) => (
           <li key={e.id}>
             <Link href={`/xem/${e.id}`} className="hit" style={{ "--c": e.color } as React.CSSProperties}>
-              <span className="hit-art"><Icon name={e.icon} size={34} width={3.6} /></span>
+              <span className="hit-art">{hasScene(e.id) ? <Scene id={e.id} /> : <Icon name={e.icon} size={38} width={3.4} />}</span>
               <span className="hit-text">
                 <em>Tập {e.number}<span>Bản Nhật {e.jp}</span></em>
                 <b>{e.title}</b>

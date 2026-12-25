@@ -19,7 +19,7 @@ async function precache() {
     const res = await fetch(BASE + p, { cache: "no-cache" });
     if (!res.ok) return;
     const html = await res.clone().text();
-    for (const [hit] of html.matchAll(/\/_next\/static\/[\w./~-]+\.(?:js|css|woff2)/g)) assets.add(BASE + hit.slice(1));
+    for (const [hit] of html.matchAll(/\/_next\/static\/[\w./~-]+\.(?:js|css|woff2|svg)/g)) assets.add(BASE + hit.slice(1));
     await keep(BASE + p, res);
   }));
   await Promise.all([...assets].map(async (u) => keep(u, await fetch(u))));

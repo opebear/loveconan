@@ -1,5 +1,6 @@
-// Màn chờ của khung xem: mỗi chuyên đề một cảnh tự vẽ, khung 1600x900
+// Màn chờ của khung xem: cảnh riêng của tập nếu có, không thì cảnh chung của chuyên đề, khung 1600x900
 import { ArtDefs, Glider, Icon, RedThread, Skyline, Stars, ThreadPin } from "@/components/art";
+import Scene, { hasScene } from "@/components/Scene";
 
 const envelope = (x: number, y: number, r: number) => (
   <g transform={`translate(${x} ${y}) rotate(${r})`}>
@@ -73,7 +74,8 @@ const scenes: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function Poster({ theme }: { theme: string }) {
+export default function Poster({ id, theme }: { id: string; theme: string }) {
+  if (hasScene(id)) return <Scene id={id} live className="w-scene" />;
   return (
     <>
       <ArtDefs />

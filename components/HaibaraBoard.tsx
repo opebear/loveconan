@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { ArtDefs, Icon, Stars } from "@/components/art";
+import { ArtDefs, Stars } from "@/components/art";
+import Scene from "@/components/Scene";
 import { play } from "@/components/sound";
 import { useProgress } from "@/components/progress";
 import type { CaseFile } from "@/data/cases";
@@ -8,7 +9,7 @@ import "./Stage.css";
 import "./HaibaraBoard.css";
 
 // Sáu ô cửa trên mặt đứng, khung 1440x836: ba cột, hai tầng
-const X = [640, 892, 1144], Y = [266, 512], W = 228;
+const X = [640, 892, 1144], Y = [260, 512], W = 228;
 
 const roofSnow = "M448 246q12-14 26-22L612 98q8-10 22-10H1278q14 0 24 10L1410 222q14 10 24 24-28 10-50-2-24 14-52 0-30 14-60 0-34 14-66 0-26 12-56 0-34 14-68 0-28 12-58 0-34 14-66 0-28 12-58 0-34 14-64 0-30 12-60 0-32 14-62 0-30 12-56 0-22 10-46 2z";
 
@@ -86,7 +87,7 @@ export default function HaibaraBoard({ file }: { file: CaseFile }) {
             {eps.map((e, i) => (
               <li key={e.id} className={lit[i] ? "on" : e.id === next.id && !done ? "next" : undefined} style={{ "--x": `${X[i % 3]}px`, "--y": `${Y[Math.floor(i / 3)] ?? Y[1]}px`, "--i": i } as React.CSSProperties}>
                 <Link href={`/xem/${e.id}`} onClick={() => play("clack")}>
-                  <span className="ha-top"><b><span className="sr">Tập </span>{e.number}</b><Icon name={e.icon} size={34} width={3.8} /></span>
+                  <span className="ha-top"><Scene id={e.id} /><b><span className="sr">Tập </span>{e.number}</b></span>
                   <span className="ha-pane">
                     <i>Bản Nhật {e.jp}{lit[i] && <em>Đã xem</em>}</i>
                     <strong>{e.title}</strong>

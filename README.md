@@ -54,6 +54,7 @@ npm run dev        # http://localhost:3000, sửa mã là trang tự cập nhậ
 | `npm run build` | Xuất trang tĩnh ra `out/` |
 | `npm run preview` | Xem thử `out/` đúng như trên GitHub Pages |
 | `npm run kiem-video` | Kiểm 100 video còn mở được, còn cho nhúng, đúng kênh, xem được ở Việt Nam. Chạy ở Việt Nam, vài tháng một lần |
+| `npm run ve-hinh` | Vẽ lại hình minh họa trong `art/` sau khi sửa `scripts/hinh/` |
 | `npm run check` | Lint, kiểm kiểu TypeScript và dựng thử; nên chạy trước khi gửi Pull Request |
 
 ## Thêm nội dung
@@ -71,7 +72,9 @@ Số tập bản Việt trên thẻ tự suy ra từ danh sách này. Sửa xong
 
 **Thêm tập.** Thêm một dòng vào chuyên đề trong `data/cases.ts` (số tập bản Nhật, tên, ghi chú, biểu tượng), rồi thêm video như trên.
 
-**Thêm chuyên đề.** Thêm một mục vào `cases` trong `data/cases.ts`. Chuyên đề mới tự dùng bảng điều tra chung (`components/Board.tsx`). Muốn có giao diện riêng thì viết một thành phần rồi khai báo trong `app/ho-so/[slug]/page.tsx`. Cửa vào (`components/Doors.tsx`) cần thêm một cánh cửa.
+**Thêm hình cho tập.** Mỗi cảnh là một hàm trong `scripts/hinh/canh.mjs`, khung 1600x900, đặt tên theo mã tập. Chạy `npm run ve-hinh`, rồi thêm một dòng vào `components/Scene.tsx`. Tập chưa có cảnh thì tự dùng biểu tượng và màn chờ chung.
+
+**Thêm chuyên đề.** Thêm một mục vào `cases` trong `data/cases.ts`. Chuyên đề mới tự dùng bảng điều tra chung (`components/Board.tsx`). Muốn có giao diện riêng thì viết một thành phần rồi khai báo trong `app/ho-so/[slug]/page.tsx`. Cửa vào (`components/Doors.tsx`) cần thêm một cánh cửa, hình vẽ ở `scripts/hinh/cua.mjs`.
 
 **Nhận góp ý qua email.** Điền `email` trong `data/site.ts`.
 
@@ -80,9 +83,10 @@ Số tập bản Việt trên thẻ tự suy ra từ danh sách này. Sửa xong
 ```
 app/                  các trang: cửa vào, ho-so/[slug], xem/[tap], nhan-vat, tim-kiem, ...
 components/           giao diện từng chuyên đề (*Board.tsx), khung xem (Player.tsx), sổ thám tử (Casebook.tsx), tiến độ (progress.ts)
+art/                  hình minh họa: cảnh từng tập (canh), cửa trang chủ (cua), đồ vật của nhân vật (vat)
 data/                 chuyên đề (cases.ts), video (videos.ts), nhân vật, thông tin trang
 public/sw.js          cho phép mở trang khi mất mạng
-scripts/              xem thử bản xuất tĩnh (preview.mjs), kiểm video (kiem-video.mjs)
+scripts/              xem thử bản xuất tĩnh (preview.mjs), kiểm video (kiem-video.mjs), vẽ hình (ve-hinh.mjs)
 docs/                 ảnh cho README
 ```
 
@@ -93,5 +97,5 @@ Mỗi lần nhánh `main` thay đổi, GitHub Actions tự dựng và đưa lên
 ## Lưu ý
 
 - Đây là trang của người hâm mộ, không chính thức, không liên kết với tác giả hay đơn vị phát hành. Tên nhân vật, tên tác phẩm thuộc về chủ sở hữu.
-- Biểu tượng và hình nền đều tự vẽ bằng SVG, không dùng hình ảnh chính thức.
+- Biểu tượng, cảnh từng tập và hình nền đều tự vẽ bằng SVG, không dùng hình ảnh chính thức.
 - Số tập ghi to là số bản Việt, trùng với tên video trên POPS Anime; số bản Nhật ghi nhỏ bên cạnh. Tên tập theo bản phát hành ở Việt Nam.
