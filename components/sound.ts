@@ -2,11 +2,13 @@
 // Âm thanh nhỏ tự tạo bằng Web Audio (không cần file), mặc định bật
 type Kind = "rustle" | "clack" | "shutter" | "thud";
 let ctx: AudioContext | null = null;
-let on = true;
+let on: boolean | null = null;
+const subs = new Set<() => void>();
 
-export const isOn = () => on;
-export const initSound = () => { try { on = localStorage.getItem("sound") !== "0"; } catch {} return on; };
-export const setOn = (v: boolean) => { on = v; try { localStorage.setItem("sound", v ? "1" : "0"); } catch {} };
+const load = () => { try { return localStorage.getItem("sound") !== "0"; } catch { return true; } };
+export const isOn = () => (on ??= load());
+export const subscribeSound = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+export const setOn = (v: boolean) => { on = v; try { localStorage.setItem("sound", v ? "1" : "0"); } catch {} subs.forEach((f) => f()); };
 
 const audio = () => {
   if (!ctx) {
@@ -35,7 +37,7 @@ const tone = (c: AudioContext, at: number, type: OscillatorType, from: number, t
 };
 
 export function play(kind: Kind) {
-  if (!on) return;
+  if (!isOn()) return;
   try {
     const c = audio(), t = c.currentTime;
     if (kind === "rustle") burst(c, t, 0.18, "bandpass", 2800, 0.2);

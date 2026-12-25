@@ -1,0 +1,10 @@
+/* Khung hình cố định 1440x836 co giãn theo bề ngang màn hình; dưới 1180 px thì bỏ khung, xếp dọc */
+.stagebox { container-type: inline-size; position: relative; overflow: hidden; }
+@media (min-width: 1180px) {
+  .stagefit { --s: clamp(0.8, tan(atan2(100cqw, 1440px)), 1.35); height: calc(836px * var(--s)); }
+  .stage { position: relative; width: 1440px; height: 836px; transform-origin: 0 0; scale: var(--s); margin-left: calc((100cqw - 1440px * var(--s)) / 2); }
+  .stage-only-small { display: none; }
+}
+@media (max-width: 1179px) {
+  .stage-only-wide { display: none; }
+}

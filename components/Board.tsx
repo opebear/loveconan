@@ -9,8 +9,6 @@ import "./Board.css";
 
 // [trái, trên, góc xoay] trên bảng 1200x720
 const spots = [[385, 50, -3], [660, 85, 2], [935, 45, -2], [935, 395, 3], [660, 425, -2], [385, 385, 3]];
-// 6 ghim trên hồ sơ, thêm 2 ghim góc (số 6, 7) để chỉ quấn qua bên phải
-const pins = [...spots.map(([x, y]) => [x + 115, y + 14]), [1184, 72], [1184, 388]];
 // [ghim đầu, ghim cuối, độ võng, độ phình ngang]
 const links = [[0, 1, 30, 0], [1, 2, 30, 0], [2, 6, 3, 0], [6, 7, 0, 4], [7, 3, 3, 0], [3, 4, 30, 0], [4, 5, 30, 0]];
 
@@ -29,7 +27,7 @@ const curve = ([i, j, sag, out]: number[], P: number[][], push = 0) => {
 function Scramble({ text, run }: { text: string; run: boolean }) {
   const [out, setOut] = useState(text);
   useEffect(() => {
-    if (!run || matchMedia("(prefers-reduced-motion: reduce)").matches) { setOut(text); return; }
+    if (!run || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const glyphs = "#%&@$*0123456789ABCDEF";
     let n = 0;
     const id = setInterval(() => {
@@ -40,7 +38,7 @@ function Scramble({ text, run }: { text: string; run: boolean }) {
     }, 32);
     return () => clearInterval(id);
   }, [run, text]);
-  return <>{out}</>;
+  return <>{run ? out : text}</>;
 }
 
 type Ep = { id: string; number: string; title: string; note: string };
@@ -111,7 +109,7 @@ export default function Board({ file = cases[0] }) {
   // Sợi chỉ bật rung: đường cong tính từ vị trí ghim hiện tại
   const wobble = (k: number, amp = 1) => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const now = performance.now();
+    const now = Number(document.timeline.currentTime);
     if (now - (lastWob.current[k] || 0) < 700) return;
     lastWob.current[k] = now;
     const l = links[k], Q = P;

@@ -1,9 +1,7 @@
-import Board from "@/components/Board";
+import Doors from "@/components/Doors";
 
 export default function Home() {
   return (
-    <main className="cork">
-      <Board />
-    </main>
+    <Doors />
   );
 }

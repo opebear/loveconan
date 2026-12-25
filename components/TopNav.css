@@ -1,0 +1,26 @@
+/* Thanh đầu trang chung */
+.topbar { position: relative; z-index: 30; display: flex; align-items: center; gap: 28px; min-height: 64px; padding: 0 36px; background: #0d0e12; color: #fff; border-bottom: 0; }
+.topbar[data-theme="ao-den"] { background: #0b0b0d; }
+.topbar[data-theme="kaito-kid"] { background: #070d26; }
+.topbar[data-theme="tham-tu-nhi"] { background: #f4b93a; color: #22324d; }
+.topbar[data-theme="hattori-heiji"] { background: #0b1630; }
+.topbar[data-theme="shinichi-ran"] { background: linear-gradient(90deg, #fbe9dc, #f5d6cb); color: #4a1826; }
+.brand { margin-right: auto; font-size: 18px; font-weight: 800; letter-spacing: 0.2px; }
+.brand:hover { opacity: 0.8; }
+.topbar .topnav { gap: 24px; font-size: 14px; font-weight: 500; }
+.topbar .topnav a { padding: 4px 0; border-bottom: 3px solid transparent; opacity: 0.86; }
+.topbar .topnav a:hover { opacity: 1; color: inherit; }
+.topbar .topnav a.on { opacity: 1; font-weight: 800; border-bottom-color: currentColor; }
+.topbar .topnav a:focus-visible, .brand:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.progress-pill { border: 1.5px solid currentColor; border-radius: 99px; padding: 5px 16px; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background 0.2s; }
+.progress-pill b { margin-left: 4px; font-weight: 800; }
+.progress-pill:hover { background: #8883; }
+.progress-pill[aria-current] { background: #e9c46a; border-color: #e9c46a; color: #1b1506; }
+.progress-pill:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.topbar .soundbtn { margin-left: -14px; }
+
+@media (max-width: 1240px) {
+  .topbar { flex-wrap: wrap; gap: 6px 16px; padding: 12px 16px 0; }
+  .topbar .topnav { order: 3; width: 100%; overflow-x: auto; white-space: nowrap; gap: 20px; padding: 6px 0 10px; scrollbar-width: none; }
+  .topbar .soundbtn { margin-left: -6px; width: 34px; height: 34px; }
+}

@@ -1,64 +1,75 @@
-import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pin, PinDefs, Thread } from "@/components/Pin";
+import EpisodeList from "@/components/EpisodeList";
+import KidGuess from "@/components/KidGuess";
+import Player from "@/components/Player";
+import Poster from "@/components/Poster";
 import WatchExtras from "@/components/WatchExtras";
+import WatchProgress from "@/components/WatchProgress";
 import { cases, caseOfEpisode } from "@/data/cases";
+import { duration } from "@/data/episodes";
+import { people } from "@/data/people";
+import "@/components/Watch.css";
 
-export function generateStaticParams() {
-  return cases.flatMap((c) => c.episodes.map((e) => ({ tap: e.id })));
+type Props = { params: Promise<{ tap: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => cases.flatMap((c) => c.episodes.map((e) => ({ tap: e.id })));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { tap } = await params;
+  const file = caseOfEpisode(tap), ep = file?.episodes.find((e) => e.id === tap);
+  return file && ep ? { title: `Tập ${ep.number}: ${ep.title}`, description: `Xem tập ${ep.number} Thám tử lừng danh Conan (bản Nhật ${ep.jp}), chuyên đề ${file.name}.` } : {};
 }
 
-const ROW = 92; // chiều cao một dòng (82) + khoảng cách (10)
-
-async function WatchContent({ params }: { params: Promise<{ tap: string }> }) {
+export default async function Watch({ params }: Props) {
   const { tap } = await params;
   const file = caseOfEpisode(tap);
   if (!file) notFound();
   const { episodes } = file;
   const i = episodes.findIndex((e) => e.id === tap);
-  const ep = episodes[i];
+  const ep = episodes[i], prev = episodes[i - 1], next = episodes[i + 1];
+  const debut = people.filter((p) => p.first === ep.id);
 
   return (
-    <main className="watch">
-      <section>
-        <div className="player">
-          {ep.youtubeId ? (
-            <iframe src={`https://www.youtube-nocookie.com/embed/${ep.youtubeId}`} title={ep.title}
-              allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-          ) : (
-            <p>Chưa có video. Điền youtubeId trong thư mục data</p>
-          )}
+    <main className="watch" data-theme={file.slug}>
+      <div className="w-main">
+        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster theme={file.slug} /></Player>
+        <div className="w-head">
+          <div>
+            <p className="w-no">Tập {ep.number} <span>Bản Nhật {ep.jp}</span></p>
+            <h1>{ep.title}</h1>
+          </div>
+          <WatchProgress id={ep.id} />
         </div>
-        <h1>Tập {ep.number}: {ep.title}</h1>
-        <nav>
-          {i > 0 && <Link className="btn dark" href={`/xem/${episodes[i - 1].id}`}>Tập trước</Link>}
-          {i < episodes.length - 1 && <Link className="btn blue" href={`/xem/${episodes[i + 1].id}`}>Tập tiếp theo</Link>}
+        {file.slug === "kaito-kid" && <KidGuess key={`doan-${ep.id}`} id={ep.id} />}
+        <WatchExtras key={`nhan-${ep.id}`} note={ep.note} />
+        <nav className="w-nav" aria-label="Chuyển tập">
+          {prev ? <Link href={`/xem/${prev.id}`}><small>‹ Tập trước</small>{prev.title}</Link> : <Link href={`/ho-so/${file.slug}`}><small>‹ Đầu chuyên đề</small>Về {file.name}</Link>}
+          {next ? <Link href={`/xem/${next.id}`}><small>Tập kế ›</small>{next.title}</Link> : <Link href={`/ho-so/${file.slug}`}><small>Hết chuyên đề ›</small>Về {file.name}</Link>}
         </nav>
-        <WatchExtras caseName={file.name} note={ep.note} index={i + 1} total={episodes.length} />
+      </div>
+
+      <section className="w-sheet" aria-labelledby="w-sheet">
+        <h2 id="w-sheet">Phiếu hồ sơ</h2>
+        <dl>
+          <div><dt>Chuyên đề</dt><dd><Link href={`/ho-so/${file.slug}`}>{file.name}</Link></dd></div>
+          <div><dt>Số tập bản Việt</dt><dd>{ep.number}</dd></div>
+          <div><dt>Số tập bản Nhật</dt><dd>{ep.jp}</dd></div>
+          {ep.seconds > 0 && <div><dt>Thời lượng</dt><dd>{ep.parts.length > 1 && `${ep.parts.length} phần, `}{duration(ep.seconds)}</dd></div>}
+          <div><dt>Thứ tự trong chuyên đề</dt><dd>{i + 1}/{episodes.length}</dd></div>
+          {prev && <div><dt>Nên xem trước</dt><dd>Tập {prev.number}</dd></div>}
+        </dl>
+        {debut.length > 0 && (
+          <>
+            <h3>Nhân vật xuất hiện</h3>
+            <ul className="w-chips">{debut.map((p) => <li key={p.name}><Link href="/nhan-vat">{p.name}</Link></li>)}</ul>
+          </>
+        )}
+        <h3>Các tập trong chuyên đề</h3>
+        <EpisodeList episodes={episodes} current={ep.id} />
       </section>
-
-      <aside>
-        {episodes.map((e) => (
-          <Link key={e.id} href={`/xem/${e.id}`} className={e.id === ep.id ? "row active" : "row"}>
-            <span className="thumb">{e.number}</span>
-            <span><b>{e.title}</b><small>{e.note}</small></span>
-          </Link>
-        ))}
-        <svg width="30" height={episodes.length * ROW} aria-hidden="true">
-          <PinDefs />
-          {episodes.slice(1).map((e, k) => <Thread key={e.id} a={[16, 41 + k * ROW]} b={[16, 41 + (k + 1) * ROW]} sag={0} />)}
-          {episodes.map((e, k) => <Pin key={e.id} x={16} y={41 + k * ROW} />)}
-        </svg>
-      </aside>
     </main>
-  );
-}
-
-export default function Watch({ params }: { params: Promise<{ tap: string }> }) {
-  return (
-    <Suspense fallback={null}>
-      <WatchContent params={params} />
-    </Suspense>
   );
 }
