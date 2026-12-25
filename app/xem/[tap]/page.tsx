@@ -7,6 +7,7 @@ import Player from "@/components/Player";
 import Poster from "@/components/Poster";
 import WatchExtras from "@/components/WatchExtras";
 import WatchProgress from "@/components/WatchProgress";
+import { byId } from "@/data/all";
 import { cases, caseOfEpisode } from "@/data/cases";
 import { duration } from "@/data/episodes";
 import { people } from "@/data/people";
@@ -30,7 +31,8 @@ export default async function Watch({ params }: Props) {
   const { episodes } = file;
   const i = episodes.findIndex((e) => e.id === tap);
   const ep = episodes[i], prev = episodes[i - 1], next = episodes[i + 1];
-  const debut = people.filter((p) => p.first === ep.id);
+  // Một tập có thể nằm ở hai chuyên đề: so theo video đầu tiên, không so theo mã tập
+  const debut = people.filter((p) => p.first && byId.get(p.first)?.parts[0]?.[1] === ep.parts[0]?.[1]);
 
   return (
     <main className="watch" data-theme={file.slug}>

@@ -9,7 +9,7 @@ import { useProgress } from "@/components/progress";
 import SoundToggle from "@/components/SoundToggle";
 import "./TopNav.css";
 
-// Thanh đầu trang chung: tên web, 5 chuyên đề, tiến độ xem. Màu thanh theo chuyên đề đang mở.
+// Thanh đầu trang chung: tên web, các chuyên đề, tiến độ xem. Màu thanh theo chuyên đề đang mở.
 export default function TopNav() {
   const path = usePathname();
   const [, section, key] = path.split("/");

@@ -6,7 +6,7 @@ type Row = { slug: string; name: string; count: number; of: number };
 const W = 1200, H = 630;
 const skin: Record<string, [bg: string, bg2: string, ink: string]> = {
   "ao-den": ["#3a2f29", "#101115", "#ffffff"], "kaito-kid": ["#3551a0", "#0a1230", "#ffffff"], "tham-tu-nhi": ["#fbf5e1", "#f4dc9c", "#22324d"],
-  "hattori-heiji": ["#c9551c", "#8f2f08", "#ffffff"], "shinichi-ran": ["#f7dfd2", "#d98b92", "#4a1826"],
+  "hattori-heiji": ["#c9551c", "#8f2f08", "#ffffff"], "shinichi-ran": ["#f7dfd2", "#d98b92", "#4a1826"], "haibara-ai": ["#75668a", "#2c2440", "#ffffff"],
 };
 
 function draw(c: HTMLCanvasElement, name: string, p: { seen: number; total: number; rank: string; rows: Row[] }) {
@@ -28,20 +28,22 @@ function draw(c: HTMLCanvasElement, name: string, p: { seen: number; total: numb
   text(String(p.seen), W - 56 - w, 176, 128, 800, "#ffffff");
   text("tập đã xem", W - 56, 220, 26, 600, "#c9d0e0");
   g.textAlign = "left";
-  // Năm cánh cửa như ở trang chủ, chấm sáng là tập đã xem
-  const dw = W / p.rows.length, top = 268, dh = 306;
+  // Mỗi chuyên đề một cánh cửa như ở trang chủ, chấm sáng là tập đã xem
+  const dw = W / p.rows.length, top = 268, dh = 306, pad = 22;
   p.rows.forEach((r, i) => {
     const [a, b, ink] = skin[r.slug] ?? skin["ao-den"], x = Math.round(i * dw), wide = Math.round((i + 1) * dw) - x;
     const f = g.createLinearGradient(0, top, 0, top + dh); f.addColorStop(0, a); f.addColorStop(1, b);
     g.fillStyle = f; g.fillRect(x, top, wide, dh);
-    text(`${r.count}/${r.of}`, x + 24, top + 88, 60, 800, ink);
+    text(`${r.count}/${r.of}`, x + pad, top + 88, 60, 800, ink);
     for (let k = 0; k < r.of; k++) {
-      g.beginPath(); g.arc(x + 34 + k * 30, top + 132, 9, 0, Math.PI * 2);
+      g.beginPath(); g.arc(x + pad + 9 + k * (wide - pad * 2 - 18) / (r.of - 1 || 1), top + 132, 9, 0, Math.PI * 2);
       g.globalAlpha = k < r.count ? 1 : 0.55; g.strokeStyle = g.fillStyle = ink; g.lineWidth = 2.5;
       if (k < r.count) g.fill(); else g.stroke();
       g.globalAlpha = 1;
     }
-    text(r.name, x + 24, top + dh - 34, 28, 800, ink, wide - 40);
+    const [first, ...rest] = r.name.split(" "); // hai dòng như trên cánh cửa, tên dài vẫn đọc được
+    text(first, x + pad, top + dh - 60, 26, 800, ink, wide - pad * 2);
+    text(rest.join(" "), x + pad, top + dh - 28, 26, 800, ink, wide - pad * 2);
   });
   text(site.url.replace("https://", ""), 56, H - 20, 22, 600, "#a9afbd");
 }

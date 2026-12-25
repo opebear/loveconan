@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Board from "@/components/Board";
 import DenBoard from "@/components/DenBoard";
+import HaibaraBoard from "@/components/HaibaraBoard";
 import HeijiBoard from "@/components/HeijiBoard";
 import KidBoard from "@/components/KidBoard";
 import NhiBoard from "@/components/NhiBoard";
@@ -17,6 +18,7 @@ const boards: Record<string, typeof DenBoard> = {
   "tham-tu-nhi": NhiBoard,
   "hattori-heiji": HeijiBoard,
   "shinichi-ran": RanBoard,
+  "haibara-ai": HaibaraBoard,
 };
 
 export const dynamicParams = false;

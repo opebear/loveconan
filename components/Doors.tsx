@@ -64,6 +64,19 @@ const art: Record<string, React.ReactNode> = {
       <circle cx="118" cy="166" r="13" fill="#b3273f" /><circle cx="118" cy="390" r="13" fill="#b3273f" />
     </svg>
   ),
+  "haibara-ai": (
+    <svg viewBox="0 0 236 686" preserveAspectRatio="xMidYMin slice">
+      <rect width="236" height="686" fill="url(#lc-dusk)" />
+      <path d="M-20 214L118 84 256 214z" fill="#4a3d54" />
+      <path d="M-34 222L112 76q6-6 12 0L270 222q-20 10-40-2-20 12-42 0-20 12-42 0-22 12-44 0-20 12-42 0-22 12-44 0-18 10-50 2z" fill="#f4f0f8" />
+      <rect x="12" y="214" width="212" height="330" fill="#7d6c84" />
+      {[[34, 244], [128, 244], [34, 342], [128, 342], [34, 440], [128, 440]].map(([x, y], i) => (
+        <g key={i} stroke="#efe8f4"><rect x={x} y={y} width="74" height="72" fill={i < 4 ? "#ffd488" : "#2b2338"} strokeWidth="6" /><path d={`M${x + 37} ${y}v72`} strokeWidth="4" /></g>
+      ))}
+      <rect y="540" width="236" height="150" fill="#eee9f5" />
+      <Stars w={236} h={540} n={44} seed={5} />
+    </svg>
+  ),
 };
 
 const doors = [
@@ -72,6 +85,7 @@ const doors = [
   { slug: "tham-tu-nhi", title: ["Đội", "Thám Tử Nhí"], line: "Đi tìm kho báu" },
   { slug: "hattori-heiji", title: ["Hattori", "Heiji"], line: "Đông hay Tây giỏi hơn?" },
   { slug: "shinichi-ran", title: ["Shinichi", "& Ran"], line: "Những điều chưa nói" },
+  { slug: "haibara-ai", title: ["Haibara", "Ai"], line: "Sáu ô cửa chờ sáng đèn" },
 ];
 
 export default function Doors() {

@@ -6,6 +6,7 @@
 .watch[data-theme="tham-tu-nhi"] { --bg: linear-gradient(#a9c8dca6 1.1px, #0000 1.1px) 0 0 / 26px 26px, linear-gradient(90deg, #a9c8dca6 1.1px, #0000 1.1px) 0 0 / 26px 26px, #fbf5e1; --ink: #22324d; --soft: #3d4a66; --line: #22324d88; --hot: #a12a21; --head: var(--font-mali); --paper: #fffdf5; --pink: #22324d; --pmute: #4c5873; --pline: #d5dbe3; --mark: #a12a21; --screen: #22463a; --art: #f4b93a; }
 .watch[data-theme="hattori-heiji"] { --bg: linear-gradient(105deg, #16294f 74%, #fff6e2 74% 74.5%, #b84a15 74.5%); --soft: #dbe4f7; --hot: #ffd45e; --head: var(--font-oswald); --paper: #fff6e2; --pink: #2a1708; --pmute: #6b4a2c; --pline: #e2cba4; --mark: #a83a0c; --screen: #0b1630; --art: #f08a45; }
 .watch[data-theme="shinichi-ran"] { --bg: linear-gradient(135deg, #fbe9dc, #f1c5bd 60%, #dd9aa0); --ink: #4a1826; --soft: #5e2a38; --line: #9c1f3888; --hot: #8a1830; --head: var(--font-lora); --paper: #fffaf0; --pink: #4a1826; --pmute: #7a525d; --pline: #ead0c8; --mark: #9c1f38; --screen: #4a1826; --art: #f1c5bd; }
+.watch[data-theme="haibara-ai"] { --bg: linear-gradient(#2c2440, #574a6e 70%, #6a5a7c); --soft: #e3dbee; --hot: #ffd98f; --head: var(--font-josefin); --paper: #f7f4fb; --pink: #2b2338; --pmute: #62566f; --pline: #dcd3e6; --mark: #7a2f3a; --screen: #211a30; --art: #ffcf80; }
 
 .w-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .player { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--screen); box-shadow: 0 18px 40px #0005; }

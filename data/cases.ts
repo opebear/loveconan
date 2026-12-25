@@ -51,6 +51,15 @@ export const cases: CaseFile[] = [
       ["616–621", "Sách khải huyền của Holmes", "Lời tỏ tình ở London", "clock", "London"],
       ["927–928", "Chuyến du khảo nhuốm đỏ", "Câu trả lời ở Kyoto", "leaf", "Kyoto"],
     ]) },
+  { slug: "haibara-ai", name: "Haibara Ai", title: "Ngôi nhà sáng đèn", subject: "Haibara Ai", note: ["Có ai", "ở nhà không?"],
+    episodes: make("ai-", "#6a5486", [
+      ["129", "Cô gái bí ẩn từ Tổ chức Áo đen", "Bạn mới chuyển lớp", "pill"],
+      ["176–178", "Đụng độ với Tổ chức Áo đen", "Giấc mơ về Gin", "car"],
+      ["230–231", "Vị hành khách bí ẩn", "Chuyến xe buýt đi trượt tuyết", "bus"],
+      ["340–341", "Bí mật trong nhà vệ sinh", "Căn nhà cũ của cha mẹ", "house"],
+      ["699–700", "Bóng đen tiếp cận bí mật của Haibara", "Chuyến cắm trại ở Gunma", "tent"],
+      ["701–704", "Chuyến tàu tốc hành bí ẩn", "Đoàn tàu không báo trước ga cuối", "train"],
+    ]) },
 ];
 
 export const caseOfEpisode = (id: string) => cases.find((c) => c.episodes.some((e) => e.id === id));

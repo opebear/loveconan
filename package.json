@@ -2,7 +2,7 @@
   "name": "loveconan",
   "version": "0.1.0",
   "private": true,
-  "description": "Thám tử lừng danh Conan theo 5 chuyên đề, web của người hâm mộ",
+  "description": "Thám tử lừng danh Conan theo 6 chuyên đề, web của người hâm mộ",
   "engines": {
     "node": ">=20.9"
   },

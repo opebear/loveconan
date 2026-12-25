@@ -5,6 +5,7 @@
 .topbar[data-theme="tham-tu-nhi"] { background: #f4b93a; color: #22324d; }
 .topbar[data-theme="hattori-heiji"] { background: #0b1630; }
 .topbar[data-theme="shinichi-ran"] { background: linear-gradient(90deg, #fbe9dc, #f5d6cb); color: #4a1826; }
+.topbar[data-theme="haibara-ai"] { background: #211a30; }
 .brand { margin-right: auto; font-size: 18px; font-weight: 800; letter-spacing: 0.2px; }
 .brand:hover { opacity: 0.8; }
 .topbar .topnav { gap: 24px; font-size: 14px; font-weight: 500; }

@@ -28,6 +28,8 @@ export const ICON: Record<string, string> = {
   leaf: '<path d="M31 58V30M31 6l6 12 11-4-3 12 12 5-12 8 3 8-17-5-17 5 3-8-12-8 12-5-3-12 11 4z"/>',
   city: '<path d="M6 56V30h12v26M18 56V12h14v44M32 56V24h12v32M44 56V36h12v20M25 12V4"/>',
   door: '<rect x="15" y="6" width="32" height="50"/><circle cx="39" cy="32" r="2.5"/><path d="M6 56h50"/>',
+  bus: '<rect x="6" y="12" width="50" height="34" rx="5"/><path d="M6 30h50M23 12v18M39 12v18"/><circle cx="18" cy="48" r="5"/><circle cx="44" cy="48" r="5"/>',
+  train: '<path d="M14 8h34q5 0 5 6v26q0 7-7 7H16q-7 0-7-7V14q0-6 5-6zM9 28h44M31 8v20M18 47l-7 9M44 47l7 9M18 38h4M40 38h4"/>',
   note: '<circle cx="17" cy="47" r="8"/><circle cx="45" cy="41" r="8"/><path d="M25 47V14l28-6v33M25 24l28-6"/>',
 };
 
@@ -53,6 +55,7 @@ export function ArtDefs() {
         <radialGradient id="lc-moon" cx=".42" cy=".38"><stop offset="0" stopColor="#fffdf0" /><stop offset=".75" stopColor="#f1e8c0" /><stop offset="1" stopColor="#d8cb98" /></radialGradient>
         <linearGradient id="lc-night" x2="0" y2="1"><stop stopColor="#0a1230" /><stop offset="1" stopColor="#3551a0" /></linearGradient>
         <linearGradient id="lc-rose" x2="0" y2="1"><stop stopColor="#f7dfd2" /><stop offset="1" stopColor="#d98b92" /></linearGradient>
+        <linearGradient id="lc-dusk" x2="0" y2="1"><stop stopColor="#2c2440" /><stop offset=".55" stopColor="#574a6e" /><stop offset="1" stopColor="#a48fa6" /></linearGradient>
         <pattern id="lc-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#a9c8dc" strokeWidth="1.1" /></pattern>
         {wave("lc-wave-o", "#e88a4a")}
         {wave("lc-wave-b", "#3b568c")}

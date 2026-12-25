@@ -1,4 +1,4 @@
-/* Sổ thám tử: năm kệ sưu tập, mỗi kệ mặc màu chuyên đề */
+/* Sổ thám tử: các kệ sưu tập, mỗi kệ mặc màu chuyên đề */
 .cb { max-width: 1376px; margin: 0 auto; padding: 48px 48px 72px; }
 .cb-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 56px; align-items: center; padding: 0; border: 0; }
 .cb-head h1 { font-size: clamp(40px, 5vw, 68px); line-height: 1.08; font-weight: 800; }
@@ -44,12 +44,15 @@
 .shelf-tham-tu-nhi li:nth-child(2n) .tok.on .tok-art { background: #d94c41; }
 .shelf-tham-tu-nhi li:nth-child(3n) .tok.on .tok-art { background: #2c73b8; }
 .shelf-hattori-heiji { background: linear-gradient(105deg, #16294f 0 24%, #fff6e2 24% 24.4%, #b84a15 24.4%); --f: var(--font-oswald); }
-.shelf-hattori-heiji .tok-art { width: 92px; border: 2px dashed #ffe6bd; color: #ffe6bd; }
+.shelf-hattori-heiji .tok-art { width: min(92px, 100%); border: 2px dashed #ffe6bd; color: #ffe6bd; }
 .shelf-hattori-heiji .on .tok-art { border: 0; background: #fff6e2; color: #a83a0c; -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 96%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 8px at 0 50%, #0000 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, #0000 96%, #000) 100% 0 / 51% 100% no-repeat; }
 .shelf-hattori-heiji .tok-extra { background: #16294f; color: #fff; }
 .shelf-shinichi-ran { background: linear-gradient(110deg, #fbe9dc, #f1c5bd 60%, #dd9aa0); color: #4a1826; --f: var(--font-lora); }
 .shelf-shinichi-ran .tok-art { width: 66px; border: 2px dotted #9c1f38; color: #9c1f38; }
 .shelf-shinichi-ran .on .tok-art { border: 5px solid #fff; background: #b3273f; color: #fff; outline: 2px dotted #c99a92; }
+.shelf-haibara-ai { background: radial-gradient(120% 34px at 50% 100%, #f4f0f8 97%, #f4f0f800), linear-gradient(#2c2440, #6d5c80); --f: var(--font-josefin); }
+.shelf-haibara-ai .tok-art { width: 70px; border: 5px solid #cfc3dc; background: #2b2338; color: #b9abcb; box-shadow: 0 6px 0 -1px #f7f4fb; }
+.shelf-haibara-ai .on .tok-art { border-color: #fff; background: linear-gradient(#ffe9b8, #ffcf80); color: #8a4a12; box-shadow: 0 6px 0 -1px #f7f4fb, 0 0 26px #ffcf7a99; }
 .shelf h2 { font-family: var(--f), "Be Vietnam Pro", sans-serif; }
 
 .cb-tools { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 14px; }

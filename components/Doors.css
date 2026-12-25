@@ -1,4 +1,4 @@
-/* Cửa vào: 5 cánh cửa, cửa đang trỏ chuột mở rộng; khi không trỏ, cửa Kid mở sẵn */
+/* Cửa vào: mỗi chuyên đề một cánh cửa, cửa đang trỏ chuột mở rộng; khi không trỏ, cửa Kid mở sẵn */
 .hub { background: #0d0e12; }
 .doors { display: flex; height: max(540px, calc(100vh - 64px - 150px)); }
 .door { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; transition: flex-grow 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); container-type: inline-size; }
@@ -21,6 +21,8 @@
 .door-hattori-heiji .label { color: #fff; background: linear-gradient(#8f2f0800, #8f2f08 38%); padding-top: 70px; }
 .door-shinichi-ran .label { color: #4a1826; }
 .door-shinichi-ran .label b { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+.door-haibara-ai .label { color: #33264a; background: linear-gradient(#eee9f500, #eee9f5 30%); padding-top: 56px; }
+.door-haibara-ai .label b { font-family: var(--font-josefin), sans-serif; font-weight: 700; }
 .kanji { font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "MS Mincho", serif; font-weight: 900; }
 
 .hub-foot { display: flex; align-items: center; gap: 24px; min-height: 150px; padding: 24px 36px; }
@@ -37,6 +39,11 @@ a.tile:hover { filter: brightness(1.1); translate: 0 -2px; }
   .hub-foot { flex-wrap: wrap; }
   .hub-foot h1 { flex-basis: 100%; font-size: 26px; }
 }
+/* Máy tính bảng: sáu cửa một hàng thì quá hẹp cho chữ, xếp hai hàng ba cửa */
+@media (min-width: 641px) and (max-width: 1000px) {
+  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: auto; }
+  .door { height: 400px; }
+}
 @media (max-width: 640px) {
   .doors { flex-direction: column; height: auto; }
   .door { flex: none; height: 140px; container-type: normal; }
@@ -49,12 +56,14 @@ a.tile:hover { filter: brightness(1.1); translate: 0 -2px; }
   .label b { font-size: 22px; }
   .door-kaito-kid .label b { font-size: 28px; }
   .label small { font-size: 13px; }
-  .door-ao-den .label, .door-tham-tu-nhi .label, .door-hattori-heiji .label { background: none; padding-top: 0; }
+  .door-ao-den .label, .door-tham-tu-nhi .label, .door-hattori-heiji .label, .door-haibara-ai .label { background: none; padding-top: 0; }
   .door-ao-den { background: #131418; }
   .door-kaito-kid { background: #0e1c45; }
   .door-tham-tu-nhi { background: #fbf5e1; }
   .door-hattori-heiji { background: #b84a15; }
   .door-shinichi-ran { background: #f3d3cd; }
+  .door-haibara-ai { background: #eee9f5; }
+  .door-haibara-ai .art svg { overflow: visible; translate: 0 -112px; }
   .hub-foot { padding: 22px 16px 28px; gap: 12px; }
   .hub-foot h1 { font-size: 23px; }
   .tile { flex-basis: 100%; }

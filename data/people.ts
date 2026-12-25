@@ -7,7 +7,7 @@ export const people: Person[] = [
   { name: "Mori Ran", alias: "", role: "Bạn thuở nhỏ của Shinichi", glyph: "R", color: "#8a2432",
     blurb: "Giỏi karate, sống cùng cha là thám tử Mori Kogoro, luôn chờ ngày Shinichi trở về.", first: "1" },
   { name: "Haibara Ai", alias: "", role: "Người từng ở Tổ chức Áo đen", glyph: "A", color: "#6a3d7a",
-    blurb: "Thông minh, ít nói, biết nhiều về loại thuốc đã thu nhỏ Conan. Trở thành đồng minh đặc biệt.", first: "129" },
+    blurb: "Thông minh, ít nói, biết nhiều về loại thuốc đã thu nhỏ Conan. Trở thành đồng minh đặc biệt.", first: "ai-129" },
   { name: "Hattori Heiji", alias: "", role: "Thám tử miền Tây", glyph: "H", color: "#b8410f",
     blurb: "Thám tử học sinh đến từ Osaka, vừa là đối thủ vừa là bạn thân của Conan.", first: "heiji-48" },
   { name: "Kaito Kid", alias: "Siêu trộm 1412", role: "Siêu trộm bí ẩn", glyph: "K", color: "#2c4a9c",

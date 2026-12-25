@@ -1,10 +1,10 @@
 # LoveConan
 
-Xem *Thám tử lừng danh Conan* theo chuyên đề thay vì theo số tập. Năm chuyên đề, mỗi chuyên đề là một thế giới riêng, có cách theo dõi tiến độ riêng.
+Xem *Thám tử lừng danh Conan* theo chuyên đề thay vì theo số tập. Sáu chuyên đề, mỗi chuyên đề là một thế giới riêng, có cách theo dõi tiến độ riêng.
 
 **Trang chạy thật:** https://opebear.github.io/loveconan
 
-![Cửa vào: năm cánh cửa, mỗi cánh một chuyên đề](docs/cua-vao.jpg)
+![Cửa vào: sáu cánh cửa, mỗi cánh một chuyên đề](docs/cua-vao.jpg)
 
 | Chuyên đề | Hình ảnh | Cách chơi |
 |---|---|---|
@@ -13,6 +13,7 @@ Xem *Thám tử lừng danh Conan* theo chuyên đề thay vì theo số tập. 
 | **Đội Thám Tử Nhí** | Bản đồ kho báu trên vở kẻ ô | Dán đủ 6 huy hiệu thì mở được mật mã ở dấu X |
 | **Hattori Heiji** | Đông gặp Tây, vé tàu | Chấm xem Conan hay Heiji phá án trước |
 | **Shinichi & Ran** | Sáu bưu thiếp, một sợi chỉ | Đọc theo thứ tự, có công tắc giấu tình tiết |
+| **Haibara Ai** | Ngôi nhà đêm tuyết | Xem xong một tập thì một ô cửa sáng đèn; đủ sáu ô thì cả nhà sáng |
 
 <table>
   <tr>
@@ -25,14 +26,16 @@ Xem *Thám tử lừng danh Conan* theo chuyên đề thay vì theo số tập. 
   </tr>
   <tr>
     <td><img src="docs/shinichi-ran.jpg" alt="Chuyên đề Shinichi và Ran"></td>
-    <td><img src="docs/trang-xem.jpg" alt="Trang xem tập, mặc màu của chuyên đề"></td>
+    <td><img src="docs/haibara-ai.jpg" alt="Chuyên đề Haibara Ai"></td>
   </tr>
 </table>
 
-![Sổ thám tử: năm kệ sưu tập và ảnh thành tích](docs/so-tham-tu.jpg)
+![Trang xem tập, mặc màu của chuyên đề](docs/trang-xem.jpg)
 
-- **Đủ video 30 tập**, 90 video nhúng từ kênh [POPS Anime](https://www.youtube.com/@POPSAnime). Tập nhiều phần có dãy nút chọn phần, nhớ phần đang xem, hết phần thì nhắc phần kế.
-- **Sổ thám tử** gom hồ sơ, thư, huy hiệu, vé, bưu thiếp của cả năm chuyên đề; tạo ảnh thành tích để khoe; có mã để mang sổ sang máy khác.
+![Sổ thám tử: sáu kệ sưu tập và ảnh thành tích](docs/so-tham-tu.jpg)
+
+- **Đủ video 36 tập**, 100 video nhúng từ kênh [POPS Anime](https://www.youtube.com/@POPSAnime). Tập nhiều phần có dãy nút chọn phần, nhớ phần đang xem, hết phần thì nhắc phần kế.
+- **Sổ thám tử** gom hồ sơ, thư, huy hiệu, vé, bưu thiếp, ô cửa sáng của cả sáu chuyên đề; tạo ảnh thành tích để khoe; có mã để mang sổ sang máy khác.
 - **Cài như ứng dụng** trên điện thoại, máy tính; mất mạng vẫn mở được sổ và các chuyên đề, trừ video.
 
 Tiến độ xem, phiếu chấm, lời đoán và tùy chọn chỉ lưu trên trình duyệt của người xem. Trang không có máy chủ, không cần tài khoản.
@@ -50,7 +53,7 @@ npm run dev        # http://localhost:3000, sửa mã là trang tự cập nhậ
 |---|---|
 | `npm run build` | Xuất trang tĩnh ra `out/` |
 | `npm run preview` | Xem thử `out/` đúng như trên GitHub Pages |
-| `npm run kiem-video` | Kiểm 90 video còn mở được, còn cho nhúng, đúng kênh, xem được ở Việt Nam. Chạy ở Việt Nam, vài tháng một lần |
+| `npm run kiem-video` | Kiểm 100 video còn mở được, còn cho nhúng, đúng kênh, xem được ở Việt Nam. Chạy ở Việt Nam, vài tháng một lần |
 | `npm run check` | Lint, kiểm kiểu TypeScript và dựng thử; nên chạy trước khi gửi Pull Request |
 
 ## Thêm nội dung

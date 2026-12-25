@@ -11,8 +11,8 @@ import { cases } from "@/data/cases";
 import { duration } from "@/data/episodes";
 import "./Casebook.css";
 
-const ranks: [number, string][] = [[30, "Thám tử lừng danh"], [20, "Thám tử có tiếng"], [12, "Thám tử học sinh"], [6, "Thám tử nghiệp dư"], [1, "Thám tử tập sự"], [0, "Người qua đường"]];
-const things: Record<string, string> = { "ao-den": "hồ sơ đã mở", "kaito-kid": "lá thư đã đọc", "tham-tu-nhi": "huy hiệu đã dán", "hattori-heiji": "vé đã soát", "shinichi-ran": "bưu thiếp đã nhận" };
+const ranks: [number, string][] = [[36, "Thám tử lừng danh"], [20, "Thám tử có tiếng"], [12, "Thám tử học sinh"], [6, "Thám tử nghiệp dư"], [1, "Thám tử tập sự"], [0, "Người qua đường"]];
+const things: Record<string, string> = { "ao-den": "hồ sơ đã mở", "kaito-kid": "lá thư đã đọc", "tham-tu-nhi": "huy hiệu đã dán", "hattori-heiji": "vé đã soát", "shinichi-ran": "bưu thiếp đã nhận", "haibara-ai": "ô cửa đã sáng" };
 
 // Mang sổ sang máy khác bằng mã, không cần tài khoản
 function Transfer() {
@@ -47,11 +47,11 @@ function Transfer() {
   );
 }
 
-// Sổ thám tử: gom hồ sơ, thư, huy hiệu, vé, bưu thiếp của cả 5 chuyên đề
+// Sổ thám tử: gom hồ sơ, thư, huy hiệu, vé, bưu thiếp, ô cửa của mọi chuyên đề
 export default function Casebook() {
   const { watched, votes, guesses } = useProgress();
   const seen = all.filter((e) => watched.includes(e.id));
-  // Tập 1 nằm ở hai chuyên đề nhưng cùng một video: chỉ tính giờ một lần
+  // Vài tập nằm ở hai chuyên đề nhưng cùng video: chỉ tính giờ một lần
   const seconds = [...new Map(seen.flatMap((e) => e.parts.map(([, yt, m]) => [yt, m] as const))).values()].reduce((s, m) => s + m, 0);
   const rank = ranks.find(([n]) => seen.length >= n)![1];
   const up = [...ranks].reverse().find(([n]) => n > seen.length);

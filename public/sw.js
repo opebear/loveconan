@@ -2,7 +2,7 @@
 // Video và mọi thứ ngoài trang này không đi qua đây. Đổi cách lưu thì tăng số ở CACHE.
 const CACHE = "loveconan-1";
 const BASE = new URL(self.registration.scope).pathname;
-const CORE = ["", "so-tham-tu", "tim-kiem", "nhan-vat", "ngoai-mang", "ho-so/ao-den", "ho-so/kaito-kid", "ho-so/tham-tu-nhi", "ho-so/hattori-heiji", "ho-so/shinichi-ran"];
+const CORE = ["", "so-tham-tu", "tim-kiem", "nhan-vat", "ngoai-mang", "ho-so/ao-den", "ho-so/kaito-kid", "ho-so/tham-tu-nhi", "ho-so/hattori-heiji", "ho-so/shinichi-ran", "ho-so/haibara-ai"];
 const MAX = 500;
 
 const bare = (url) => { const u = new URL(url, self.location.origin); return u.origin + u.pathname; };

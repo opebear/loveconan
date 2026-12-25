@@ -57,6 +57,20 @@ const scenes: Record<string, React.ReactNode> = {
       {envelope(300, 236, -9)}{envelope(1300, 626, 8)}
     </>
   ),
+  "haibara-ai": (
+    <>
+      <rect width="1600" height="900" fill="url(#lc-dusk)" />
+      <path d="M0 640Q300 520 620 610T1200 590 1600 540V900H0z" fill="#75668a" opacity=".6" />
+      <Stars w={1600} h={760} n={190} seed={5} />
+      <g transform="translate(1090 330)">
+        <rect x="0" y="120" width="380" height="360" fill="#7d6c84" /><rect y="292" width="380" height="8" fill="#5b4c63" />
+        <path d="M-50 132L60 0H320L430 132z" fill="#4a3d54" /><path d="M-54 130L60 -10q6-6 14-6H306q8 0 14 6L434 130q-22 10-46-2-26 12-54 0-28 12-58 0-28 12-58 0-28 12-58 0-28 12-58 0-28 12-58 0-26 12-54 0-24 12-46 2z" fill="#f4f0f8" />
+        {[0, 1, 2, 3, 4, 5].map((i) => <g key={i} stroke="#efe8f4"><rect x={34 + (i % 3) * 116} y={166 + Math.floor(i / 3) * 164} width="82" height="92" fill={i === 4 ? "#2b2338" : "#ffd488"} strokeWidth="7" /><path d={`M${75 + (i % 3) * 116} ${166 + Math.floor(i / 3) * 164}v92`} strokeWidth="4" /></g>)}
+      </g>
+      <g fill="none" stroke="#2a2036" strokeLinecap="round" transform="translate(250 800) scale(2)"><path d="M0 0V-150" strokeWidth="9" /><path d="M0-60L-42-118M0-80L38-140M0-112L-26-168M0-130L22-184M-24-93L-52-98M22-115L50-122" strokeWidth="5" /></g>
+      <path d="M0 800Q400 740 900 800T1600 780V900H0z" fill="#f4f0f8" />
+    </>
+  ),
 };
 
 export default function Poster({ theme }: { theme: string }) {

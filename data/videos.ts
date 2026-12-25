@@ -1,4 +1,4 @@
-// Sinh từ bảng 30 tập đã duyệt (24/12/2026). Video của kênh POPS Anime, kiểm bằng: npm run kiem-video
+// Theo bảng tập đã duyệt (24 và 25/12/2026). Video của kênh POPS Anime, kiểm bằng: npm run kiem-video
 // Mỗi phần: [số tập bản Việt, mã YouTube (sau "v="), số giây]
 export type Part = [vn: string, yt: string, seconds: number];
 
@@ -153,5 +153,34 @@ export const videos: Record<string, Part[]> = {
   "ran-927": [
     ["982–983", "qvYEOyT85d4", 2893],
     ["984–985", "HR5cZa0nQlo", 2848],
+  ],
+  "ai-129": [
+    ["112", "UxI2n3ak1MM", 1541],
+    ["113", "KZMwX2IjgTk", 1531],
+    ["114", "iIStNKR0nnY", 1622],
+    ["115", "Uic2l8KIBaQ", 1448],
+  ],
+  "ai-176": [
+    ["142", "IyiYy2IMFeQ", 1460],
+    ["143", "oFVmnhi-_dk", 1465],
+    ["144", "vGFGbdejqrg", 1403],
+  ],
+  "ai-230": [
+    ["257", "PNmvtOC3nmg", 1440],
+    ["258", "tQcn077S3uI", 1440],
+  ],
+  "ai-340": [
+    ["346", "23BRYLmFWUo", 1456],
+    ["347", "Gh1bP6Ytpts", 1457],
+  ],
+  "ai-699": [
+    ["751", "MdPB-ENGvH4", 1505],
+    ["752", "pH5OZkWniuE", 1505],
+  ],
+  "ai-701": [
+    ["753", "PrUyPlnZlfM", 1506],
+    ["754", "KV_cmZITcTk", 1505],
+    ["755", "sOPK00U2q14", 1505],
+    ["756", "j24FoDFecWE", 1505],
   ],
 };
