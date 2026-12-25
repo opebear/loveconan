@@ -1,0 +1,30 @@
+/* Bảng tra tập dưới mỗi chuyên đề. --nen nền, --chu chữ, --mo chữ phụ, --nhan số tập, --tua phông tiêu đề và số tập */
+.tra { --nen: #121013; --chu: #fff; --mo: #cfc8c0; --nhan: #ff9d92; --tua: 700 34px/1.3 var(--font-oswald), Impact, sans-serif; padding: 64px max(64px, calc(50% - 560px)) 72px; background: var(--nen); color: var(--chu); }
+.tra[data-theme="kaito-kid"] { --nen: #070d26; --mo: #cdd6f5; --nhan: #ffd98a; --tua: 800 34px/1.2 var(--font-play), Georgia, serif; }
+.tra[data-theme="tham-tu-nhi"] { --nen: #fffdf5; --chu: #22324d; --mo: #4c5873; --nhan: #b3322a; --tua: 700 32px/1.3 var(--font-mali), "Comic Sans MS", sans-serif; }
+.tra[data-theme="hattori-heiji"] { --nen: #fff6e2; --chu: #2a1708; --mo: #6b4a32; --nhan: #a83a0c; }
+.tra[data-theme="shinichi-ran"] { --nen: #fffaf0; --chu: #4a1826; --mo: #7a4a55; --nhan: #9c1f38; --tua: 600 34px/1.3 var(--font-lora), Georgia, serif; }
+.tra[data-theme="haibara-ai"] { --nen: #f4f0f8; --chu: #35283f; --mo: #655873; --nhan: #6a5486; --tua: 700 36px/1.2 var(--font-josefin), sans-serif; }
+.tra h2 { font: var(--tua); text-wrap: balance; }
+.tra > p { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 1.65; color: var(--mo); }
+.tra table { width: 100%; margin-top: 26px; border-collapse: collapse; font-size: 16px; }
+.tra th { padding: 0 12px 10px 0; text-align: left; font-size: 14px; font-weight: 600; color: var(--mo); }
+.tra td { padding: 14px 12px 14px 0; border-top: 1px solid color-mix(in srgb, var(--chu) 18%, transparent); vertical-align: baseline; }
+.tra td:first-child { font: var(--tua); font-size: 20px; font-variant-numeric: lining-nums; color: var(--nhan); white-space: nowrap; }
+.tra td:nth-child(n + 3) { color: var(--mo); white-space: nowrap; }
+.tra a { font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px; }
+.tra a:hover { text-decoration-color: currentColor; }
+.tra a:focus-visible { outline: 3px solid var(--nhan); outline-offset: 3px; border-radius: 4px; }
+/* Điện thoại: mỗi tập một khối, số tập bên trái, tên và hai dòng phụ bên phải */
+@media (max-width: 640px) {
+  .tra { padding: 40px 20px 44px; }
+  .tra h2 { font-size: 27px; }
+  .tra > p { font-size: 15.5px; }
+  .tra table, .tra tbody { display: block; }
+  .tra thead { display: none; }
+  .tra tr { display: grid; grid-template-columns: 92px 1fr; gap: 2px 12px; padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--chu) 18%, transparent); }
+  .tra td { padding: 0; border: 0; }
+  .tra td:first-child { grid-row: span 3; }
+  .tra td:nth-child(n + 3) { grid-column: 2; font-size: 14px; }
+  .tra td:nth-child(3)::before { content: "Bản Nhật "; }
+}

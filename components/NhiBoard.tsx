@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/art";
+import Scene, { hasScene } from "@/components/Scene";
 import { play } from "@/components/sound";
 import { setWatched, useProgress } from "@/components/progress";
 import { norm } from "@/data/all";
@@ -9,10 +10,10 @@ import type { CaseFile } from "@/data/cases";
 import "./Stage.css";
 import "./NhiBoard.css";
 
-// [trái, trên, màu, góc xoay] của 6 trạm trên khung 1440x836
-const stops: [number, number, string, number][] = [
-  [360, 206, "#d94c41", -6], [650, 86, "#2f7d5f", 5], [960, 136, "#a86c00", -4],
-  [1190, 366, "#7a55a8", 7], [870, 536, "#2c73b8", -5], [560, 576, "#b84a7f", 4],
+// [trái, trên, màu, góc xoay, phần cảnh lộ ra trong huy hiệu tính từ mép trái] của 6 trạm trên khung 1440x836
+const stops: [number, number, string, number, string][] = [
+  [360, 176, "#d94c41", -6, "4%"], [650, 56, "#2f7d5f", 5, "50%"], [960, 106, "#a86c00", -4, "22%"],
+  [1190, 336, "#7a55a8", 7, "50%"], [870, 506, "#2c73b8", -5, "74%"], [560, 546, "#b84a7f", 4, "82%"],
 ];
 const trees = [[400, 396], [450, 416], [590, 386], [1260, 116], [1310, 141], [1350, 116]];
 const ANSWER = "chi co mot su that";
@@ -75,12 +76,12 @@ export default function NhiBoard({ file }: { file: CaseFile }) {
 
           <ol className="nhi-stops" aria-label="Các trạm trên bản đồ">
             {eps.map((e, i) => {
-              const [x, y, color, r] = stops[i] ?? stops[0];
+              const [x, y, color, r, part] = stops[i] ?? stops[0];
               const seen = watched.includes(e.id);
               return (
-                <li key={e.id} className={`nhi-stop${seen ? " seen" : ""}${e.id === next.id && !done ? " next" : ""}`} style={{ "--x": `${x}px`, "--y": `${y}px`, "--c": color, "--r": `${r}deg` } as React.CSSProperties}>
+                <li key={e.id} className={`nhi-stop${seen ? " seen" : ""}${e.id === next.id && !done ? " next" : ""}`} style={{ "--x": `${x}px`, "--y": `${y}px`, "--c": color, "--r": `${r}deg`, "--part": part } as React.CSSProperties}>
                   <Link href={`/xem/${e.id}`}>
-                    <span className="nhi-badge"><Icon name={e.icon} size={56} width={3.6} /></span>
+                    <span className="nhi-badge">{hasScene(e.id) ? <Scene id={e.id} /> : <Icon name={e.icon} size={56} width={3.6} />}</span>
                     <span className="nhi-name"><b>{e.title}</b><small><span>Tập {e.number},</span> <span>bản Nhật {e.jp}</span></small></span>
                   </Link>
                   <button type="button" aria-pressed={seen} onClick={() => stick(e.id, !seen)}>{seen ? "✓ Đã dán" : "Dán huy hiệu"}</button>

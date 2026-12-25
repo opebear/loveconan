@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Board from "@/components/Board";
 import DenBoard from "@/components/DenBoard";
+import EpisodeTable from "@/components/EpisodeTable";
 import HaibaraBoard from "@/components/HaibaraBoard";
 import HeijiBoard from "@/components/HeijiBoard";
 import JsonLd from "@/components/JsonLd";
@@ -41,6 +42,7 @@ export default async function CasePage({ params }: Props) {
     <>
       <JsonLd data={caseData(file)} />
       {Themed ? <Themed file={file} /> : <main className="cork"><Board file={file} /></main>}
+      <EpisodeTable file={file} />
     </>
   );
 }
