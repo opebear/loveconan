@@ -73,7 +73,7 @@ Số tập bản Việt trên thẻ tự suy ra từ danh sách này. Sửa xong
 
 **Thêm tập.** Thêm một dòng vào chuyên đề trong `data/cases.ts` (số tập bản Nhật, tên, ghi chú, biểu tượng), rồi thêm video như trên, dựng lại và chạy `npm run anh-chia-se <mã tập>`.
 
-**Thêm hình cho tập.** Mỗi cảnh là một hàm trong `scripts/hinh/canh*.mjs` (mỗi chuyên đề một tệp), khung 1600x900, đặt tên theo mã tập. Chạy `npm run ve-hinh`, rồi thêm một dòng vào `components/Scene.tsx`. Muốn cảnh chuyển động ở màn chờ thì gắn lớp `fx-*` (tuyết, mưa, lửa, khói, đèn...), danh sách ở đầu `scripts/ve-hinh.mjs`. Tập chưa có cảnh thì tự dùng biểu tượng và màn chờ chung.
+**Thêm hình cho tập.** Mỗi cảnh là một hàm trong `scripts/hinh/canh*.mjs` (mỗi chuyên đề một tệp), khung 1600x900, đặt tên theo mã tập. Chạy `npm run ve-hinh`, rồi thêm một dòng vào `components/Scene.tsx`. Muốn cảnh chuyển động ở màn chờ thì gắn lớp `fx-*` (tuyết, mưa, lửa, khói, đèn...), danh sách ở đầu `scripts/ve-hinh.mjs`. Riêng vé tàu ở chuyên đề Hattori Heiji dùng sáu ga của một tuyến tàu tự nghĩ ra (`scripts/hinh/canh-tau.mjs`), xếp theo thứ tự vé, không minh họa nội dung tập. Tập chưa có cảnh thì tự dùng biểu tượng và màn chờ chung.
 
 **Thêm chuyên đề.** Thêm một mục vào `cases` trong `data/cases.ts`. Chuyên đề mới tự dùng bảng điều tra chung (`components/Board.tsx`). Muốn có giao diện riêng thì viết một thành phần rồi khai báo trong `app/ho-so/[slug]/page.tsx`. Cửa vào (`components/Doors.tsx`) cần thêm một cánh cửa, hình vẽ ở `scripts/hinh/cua.mjs`. Bảng tra tập dưới chuyên đề tự sinh từ dữ liệu, chỉ cần thêm một dòng màu trong `components/EpisodeTable.css`.
 

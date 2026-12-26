@@ -4,6 +4,12 @@ import ai230 from "@/art/canh/ai-230.svg";
 import ai340 from "@/art/canh/ai-340.svg";
 import ai699 from "@/art/canh/ai-699.svg";
 import ai701 from "@/art/canh/ai-701.svg";
+import ga1 from "@/art/canh/ga-1.svg";
+import ga2 from "@/art/canh/ga-2.svg";
+import ga3 from "@/art/canh/ga-3.svg";
+import ga4 from "@/art/canh/ga-4.svg";
+import ga5 from "@/art/canh/ga-5.svg";
+import ga6 from "@/art/canh/ga-6.svg";
 import kid76 from "@/art/canh/kid-76.svg";
 import kid219 from "@/art/canh/kid-219.svg";
 import kid356 from "@/art/canh/kid-356.svg";
@@ -22,6 +28,8 @@ const scenes: Record<string, { src: string }> = {
   "ai-129": ai129, "ai-176": ai176, "ai-230": ai230, "ai-340": ai340, "ai-699": ai699, "ai-701": ai701,
   "kid-76": kid76, "kid-219": kid219, "kid-356": kid356, "kid-469": kid469, "kid-515": kid515, "kid-537": kid537,
   "nhi-4": nhi4, "nhi-165": nhi165, "nhi-509": nhi509, "nhi-563": nhi563, "nhi-571": nhi571, "nhi-880": nhi880,
+  // Vé tàu: sáu ga của một tuyến tàu tự nghĩ ra, theo thứ tự vé, không minh họa nội dung tập
+  "heiji-48": ga1, "heiji-57": ga2, "heiji-77": ga3, "heiji-118": ga4, "heiji-141": ga5, "heiji-174": ga6,
 };
 
 export const hasScene = (id: string) => id in scenes;

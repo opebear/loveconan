@@ -4,6 +4,7 @@ import { join } from "node:path";
 import canh from "./hinh/canh.mjs";
 import canhKid from "./hinh/canh-kid.mjs";
 import canhNhi from "./hinh/canh-nhi.mjs";
+import canhTau from "./hinh/canh-tau.mjs";
 import cua from "./hinh/cua.mjs";
 import vat from "./hinh/vat.mjs";
 
@@ -28,7 +29,7 @@ const style = (s) => {
 };
 
 const sets = [
-  ["canh", { ...canh, ...canhKid, ...canhNhi }, (s) => `<svg xmlns="http://www.w3.org/2000/svg" id="dong" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">${style(s)}${s}</svg>`],
+  ["canh", { ...canh, ...canhKid, ...canhNhi, ...canhTau }, (s) => `<svg xmlns="http://www.w3.org/2000/svg" id="dong" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">${style(s)}${s}</svg>`],
   ["cua", cua, (s) => `<svg viewBox="0 0 496 686" preserveAspectRatio="xMidYMin slice">${s}</svg>`],
   ["vat", vat, (s) => `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">${s}</svg>`],
 ];
