@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/art";
+import { Says } from "@/components/Guide";
 import Scene, { hasScene } from "@/components/Scene";
 import { useProgress } from "@/components/progress";
 import { all, norm } from "@/data/all";
@@ -40,6 +41,7 @@ export default function SearchBox() {
         </div>
       </div>
       <p className="lead" role="status">{list.length === 0 ? "Không có tập nào khớp. Thử gõ ngắn hơn, hoặc bỏ bớt bộ lọc." : `${list.length} tập, xếp theo số tập bản Việt`}</p>
+      {list.length === 0 && <Says who="da">Ngăn này trống. Bạn thử gõ số tập, hoặc hai chữ đầu của tên thôi, cụ tìm lại cho.</Says>}
       <ul className="results">
         {list.map((e) => (
           <li key={e.id}>

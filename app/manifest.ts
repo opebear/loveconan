@@ -13,6 +13,6 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "icon-512.png", sizes: "512x512", type: "image/png" },
       { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
-    shortcuts: [{ name: "Sổ thám tử", url: "so-tham-tu" }, { name: "Tìm tập", url: "tim-kiem" }],
+    shortcuts: [{ name: "Tìm tập", url: "tim-kiem" }],
   };
 }

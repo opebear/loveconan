@@ -1,6 +1,5 @@
-// Màn chờ của khung xem: cảnh riêng của tập nếu có, không thì cảnh chung của chuyên đề, khung 1600x900
+// Màn chờ của khung xem: cảnh chung của chuyên đề, khung 1600x900. Cảnh riêng của từng tập nằm ở banner phía trên (CaseBanner).
 import { ArtDefs, Glider, Icon, RedThread, Skyline, Stars, ThreadPin } from "@/components/art";
-import Scene, { hasScene } from "@/components/Scene";
 
 const envelope = (x: number, y: number, r: number) => (
   <g transform={`translate(${x} ${y}) rotate(${r})`}>
@@ -74,8 +73,7 @@ const scenes: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function Poster({ id, theme, alt }: { id: string; theme: string; alt: string }) {
-  if (hasScene(id)) return <Scene id={id} live className="w-scene" alt={alt} />;
+export default function Poster({ theme }: { theme: string }) {
   return (
     <>
       <ArtDefs />

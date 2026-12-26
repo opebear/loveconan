@@ -115,7 +115,7 @@ export default function Board({ file = cases[0] }) {
     const l = links[k], Q = P;
     const f = Math.min(1, Math.hypot(Q[l[0]][0] - Q[l[1]][0], Q[l[0]][1] - Q[l[1]][1]) / 300) * amp;
     const frames = [0, 55, -40, 26, -14, 6, 0].map((p) => ({ d: `path("${curve(l, Q, p * f)}")` }));
-    gs.current[k]?.querySelectorAll("path:not(.hit)").forEach((el) => el.animate(frames, { duration: 900, easing: "ease-out" }));
+    gs.current[k]?.querySelectorAll("path:not(.thread-hit)").forEach((el) => el.animate(frames, { duration: 900, easing: "ease-out" }));
   };
   const touching = (i: number, amp: number) => links.forEach((l, k) => { if (l[0] === i || l[1] === i) wobble(k, amp); });
   const lift = (id: string, i: number) => {
@@ -147,7 +147,7 @@ export default function Board({ file = cases[0] }) {
             "--d": `${4 + (i % 5)}s`, "--x": `${((i * 29) % 40) - 20}px`, animationDelay: `${-(i % 7)}s` } as React.CSSProperties} />
         ))}
         <div className="folder">
-          <div className="label">
+          <div className="folder-tag">
             <b className="typed" style={{ "--n": title.length } as React.CSSProperties}>{title}</b>
             <em>đang mở hồ sơ...</em>
           </div>
@@ -196,7 +196,7 @@ export default function Board({ file = cases[0] }) {
             <path d={curve(l, P)} pathLength={1} stroke="#7d0610" strokeWidth="5" strokeLinecap="round" />
             <path d={curve(l, P)} pathLength={1} stroke="#d3202e" strokeWidth="3.6" strokeLinecap="round" />
             <path d={curve(l, P)} pathLength={1} stroke="#ff9a9f" strokeWidth="1.1" strokeLinecap="round" transform="translate(0 -1.2)" />
-            <path d={curve(l, P)} className="hit" stroke="transparent" strokeWidth="28" strokeDasharray="none" onPointerEnter={() => wobble(k)} />
+            <path d={curve(l, P)} className="thread-hit" stroke="transparent" strokeWidth="28" strokeDasharray="none" onPointerEnter={() => wobble(k)} />
           </g>
         ))}
         {P.map(([x, y], i) => (

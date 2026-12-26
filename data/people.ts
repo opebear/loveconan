@@ -1,4 +1,4 @@
-// Hồ sơ nhân vật: chữ và một món đồ tự vẽ (art/vat/*.svg), không dùng ảnh chính thức. "first" là mã tập nên xem để gặp nhân vật.
+// Hồ sơ nhân vật: chữ và một hình biểu trưng tự vẽ (art/the/*.svg), không dùng ảnh chính thức. "first" là mã tập nên xem để gặp nhân vật.
 export type Person = { name: string; alias: string; role: string; blurb: string; first?: string; art: string; color: string };
 
 export const people: Person[] = [

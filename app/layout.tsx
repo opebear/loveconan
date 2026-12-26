@@ -32,7 +32,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="foot">
           <span>Web của người hâm mộ, không chính thức. Video nhúng từ kênh <a href="https://www.youtube.com/@POPSAnime" target="_blank" rel="noreferrer">POPS Anime</a>.</span>
-          <Link href="/so-tham-tu">Sổ thám tử</Link>
           <Link href="/gioi-thieu">Giới thiệu</Link>
           <Link href="/gop-y">Báo lỗi / góp ý</Link>
         </footer>

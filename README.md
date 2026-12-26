@@ -30,13 +30,14 @@ Xem *Thám tử lừng danh Conan* theo chuyên đề thay vì theo số tập. 
   </tr>
 </table>
 
-![Trang xem tập, mặc màu của chuyên đề](docs/trang-xem.jpg)
+![Trang xem tập: banner riêng của từng vụ, mặc màu của chuyên đề](docs/trang-xem.jpg)
 
-![Sổ thám tử: sáu kệ sưu tập và ảnh thành tích](docs/so-tham-tu.jpg)
+![Hồ sơ nhân vật: thẻ lật hai mặt](docs/nhan-vat.jpg)
 
 - **Đủ video 36 tập**, 100 video nhúng từ kênh [POPS Anime](https://www.youtube.com/@POPSAnime). Tập nhiều phần có dãy nút chọn phần, nhớ phần đang xem, hết phần thì nhắc phần kế.
-- **Sổ thám tử** gom hồ sơ, thư, huy hiệu, vé, bưu thiếp, ô cửa sáng của cả sáu chuyên đề; tạo ảnh thành tích để khoe; có mã để mang sổ sang máy khác.
-- **Cài như ứng dụng** trên điện thoại, máy tính; mất mạng vẫn mở được sổ và các chuyên đề, trừ video.
+- **Banner riêng cho cả 36 vụ**, đều là cảnh tự vẽ, trang trí theo chuyên đề.
+- **Hồ sơ nhân vật** dạng thẻ lật: mặt trước là hình, bấm để đọc thông tin ở mặt sau.
+- **Cài như ứng dụng** trên điện thoại, máy tính; mất mạng vẫn mở được các chuyên đề, trừ video.
 
 Tiến độ xem, phiếu chấm, lời đoán và tùy chọn chỉ lưu trên trình duyệt của người xem. Trang không có máy chủ, không cần tài khoản.
 
@@ -56,7 +57,8 @@ npm run dev        # http://localhost:3000, sửa mã là trang tự cập nhậ
 | `npm run kiem-video` | Kiểm 100 video còn mở được, còn cho nhúng, đúng kênh, xem được ở Việt Nam; ghi ngày đăng của từng video vào `data/ngay-dang.json`. Chạy ở Việt Nam, vài tháng một lần |
 | `npm run anh-chia-se` | Tạo ảnh xem trước khi chia sẻ link cho từng chuyên đề, từng tập (`public/chia-se/`). Chạy sau `npm run build`; cần Node 22 và Edge hoặc Chrome |
 | `npm run ve-hinh` | Vẽ lại hình minh họa trong `art/` sau khi sửa `scripts/hinh/` |
-| `npm run check` | Lint, kiểm kiểu TypeScript và dựng thử; nên chạy trước khi gửi Pull Request |
+| `npm run kiem-css` | Tìm lớp CSS trùng tên giữa các tệp: Next giữ CSS của trang đã mở, trùng tên thì quay lại trang trước sẽ vỡ hình |
+| `npm run check` | Kiểm CSS, lint, kiểm kiểu TypeScript và dựng thử; nên chạy trước khi gửi Pull Request |
 
 ## Thêm nội dung
 
@@ -73,7 +75,11 @@ Số tập bản Việt trên thẻ tự suy ra từ danh sách này. Sửa xong
 
 **Thêm tập.** Thêm một dòng vào chuyên đề trong `data/cases.ts` (số tập bản Nhật, tên, ghi chú, biểu tượng), rồi thêm video như trên, dựng lại và chạy `npm run anh-chia-se <mã tập>`.
 
-**Thêm hình cho tập.** Mỗi cảnh là một hàm trong `scripts/hinh/canh*.mjs` (mỗi chuyên đề một tệp), khung 1600x900, đặt tên theo mã tập. Chạy `npm run ve-hinh`, rồi thêm một dòng vào `components/Scene.tsx`. Muốn cảnh chuyển động ở màn chờ thì gắn lớp `fx-*` (tuyết, mưa, lửa, khói, đèn...), danh sách ở đầu `scripts/ve-hinh.mjs`. Riêng vé tàu ở chuyên đề Hattori Heiji dùng sáu ga của một tuyến tàu tự nghĩ ra (`scripts/hinh/canh-tau.mjs`), xếp theo thứ tự vé, không minh họa nội dung tập. Tập chưa có cảnh thì tự dùng biểu tượng và màn chờ chung.
+**Thêm hình cho tập.** Mỗi cảnh là một hàm trong `scripts/hinh/canh*.mjs` (mỗi chuyên đề một tệp), khung 1600x900, đặt tên theo mã tập. Chạy `npm run ve-hinh`, rồi thêm một dòng vào `components/Scene.tsx`. Muốn cảnh chuyển động ở banner thì gắn lớp `fx-*` (tuyết, mưa, lửa, khói, đèn...), danh sách ở đầu `scripts/ve-hinh.mjs`. Riêng vé tàu ở chuyên đề Hattori Heiji dùng sáu ga của một tuyến tàu tự nghĩ ra (`scripts/hinh/canh-tau.mjs`), xếp theo thứ tự vé, không minh họa nội dung tập. Phần cảnh lộ ra trong banner chỉnh ở `focus` trong `components/CaseBanner.tsx`. Tập chưa có cảnh thì tự dùng biểu tượng, banner chỉ có chữ.
+
+**Văn phòng Ngõ Nhỏ.** Tám nhân vật riêng của web (Vện, Than, Rằm, Cốm, Cam, Mây, Sương, Đá), không có trong truyện. Mỗi chuyên đề có một người dẫn đường nói theo số vụ đã xem (`components/Guide.tsx`). Lời giới thiệu và lời thoại ở `data/crew.ts`, hình ở `scripts/hinh/doi.mjs`.
+
+**Thay hình thẻ nhân vật.** Đặt ảnh bạn có quyền dùng vào `public/anh-nhan-vat/`, tên theo `art` trong `data/people.ts`, ví dụ `conan.webp` (nhận webp, jpg, png; tỷ lệ đứng khoảng 3:4, rộng từ 600 px). Dựng lại là thẻ tự dùng ảnh đó. Chưa có ảnh thì thẻ dùng hình biểu trưng ở `scripts/hinh/the.mjs`.
 
 **Thêm chuyên đề.** Thêm một mục vào `cases` trong `data/cases.ts`. Chuyên đề mới tự dùng bảng điều tra chung (`components/Board.tsx`). Muốn có giao diện riêng thì viết một thành phần rồi khai báo trong `app/ho-so/[slug]/page.tsx`. Cửa vào (`components/Doors.tsx`) cần thêm một cánh cửa, hình vẽ ở `scripts/hinh/cua.mjs`. Bảng tra tập dưới chuyên đề tự sinh từ dữ liệu, chỉ cần thêm một dòng màu trong `components/EpisodeTable.css`.
 
@@ -95,8 +101,8 @@ Trang nằm trong thư mục con của `github.io` nên `robots.txt` đặt ở 
 
 ```
 app/                  các trang: cửa vào, ho-so/[slug], xem/[tap], nhan-vat, tim-kiem, ...
-components/           giao diện từng chuyên đề (*Board.tsx), khung xem (Player.tsx), sổ thám tử (Casebook.tsx), tiến độ (progress.ts)
-art/                  hình minh họa: cảnh từng tập (canh), cửa trang chủ (cua), đồ vật của nhân vật (vat)
+components/           giao diện từng chuyên đề (*Board.tsx), khung xem (Player.tsx), tiến độ (progress.ts)
+art/                  hình minh họa: cảnh từng tập (canh), cửa trang chủ (cua), thẻ nhân vật (the), nhân vật riêng của web (doi, bản bỏ nền: nguoi), con trỏ (con-tro)
 data/                 chuyên đề (cases.ts), video (videos.ts), nhân vật, thông tin trang
 public/sw.js          cho phép mở trang khi mất mạng
 public/chia-se/       ảnh xem trước khi chia sẻ link

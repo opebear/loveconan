@@ -19,10 +19,10 @@
 .folder { position: absolute; left: 50%; top: 54%; translate: -50% 0; width: min(300px, 86vw); height: 178px; background: linear-gradient(#d8bb80, #b99655); border-radius: 0 8px 8px 8px; box-shadow: 0 20px 40px #000c, inset 0 0 0 1px #00000030; animation: lift 0.7s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .folder::before { content: ""; position: absolute; left: 0; top: -16px; width: 80px; height: 18px; background: #cfb277; border-radius: 8px 8px 0 0; }
 @keyframes lift { from { opacity: 0; translate: -50% 24px; } }
-.label { position: absolute; left: 18px; right: 18px; top: 40px; padding: 12px; background: #f4ead0; box-shadow: 0 1px 3px #0004; color: #2b2016; overflow: hidden; }
+.folder-tag { position: absolute; left: 18px; right: 18px; top: 40px; padding: 12px; background: #f4ead0; box-shadow: 0 1px 3px #0004; color: #2b2016; overflow: hidden; }
 .typed { display: block; margin: 0; font: 700 clamp(13px, 3.8vw, 16px) "Courier New", monospace; letter-spacing: 2px; white-space: nowrap; animation: typing 0.9s 0.35s steps(var(--n)) both; }
 @keyframes typing { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.label em { display: block; margin-top: 6px; font: normal 11px "Courier New", monospace; color: #7a6238; }
+.folder-tag em { display: block; margin-top: 6px; font: normal 11px "Courier New", monospace; color: #7a6238; }
 .bar { position: absolute; left: 18px; right: 18px; bottom: 24px; height: 3px; border-radius: 2px; background: #00000030; overflow: hidden; }
 .bar u { display: block; height: 100%; transform-origin: left; background: linear-gradient(90deg, #b8862a, #ffd98a); box-shadow: 0 0 8px #ffcf7a99; animation: fill 1.5s 0.2s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
 @keyframes fill { from { transform: scaleX(0); } }
@@ -81,7 +81,7 @@
 .note { top: 520px; }
 
 /* Rê chuột vào sợi chỉ thì chỉ rung */
-.strings .hit { pointer-events: stroke; }
+.strings .thread-hit { pointer-events: stroke; }
 
 /* Thẻ nghiêng 3D theo chuột, có vệt sáng lướt trên mặt giấy */
 .card { transform: perspective(650px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.15s ease-out, scale 0.25s; }

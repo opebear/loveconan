@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", ...cases.map((c) => `/ho-so/${c.slug}`), "/nhan-vat", "/tim-kiem", "/so-tham-tu", "/gioi-thieu", "/gop-y"];
+  const pages = ["/", ...cases.map((c) => `/ho-so/${c.slug}`), "/nhan-vat", "/tim-kiem", "/gioi-thieu", "/gop-y"];
   return [
     ...pages.map((path) => ({ url: abs(path) })),
     ...cases.flatMap((c) => c.episodes).filter((e) => mainId(e) === e.id).map((e) => ({

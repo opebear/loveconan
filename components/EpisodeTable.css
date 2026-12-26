@@ -6,7 +6,7 @@
 .tra[data-theme="shinichi-ran"] { --nen: #fffaf0; --chu: #4a1826; --mo: #7a4a55; --nhan: #9c1f38; --tua: 600 34px/1.3 var(--font-lora), Georgia, serif; }
 .tra[data-theme="haibara-ai"] { --nen: #f4f0f8; --chu: #35283f; --mo: #655873; --nhan: #6a5486; --tua: 700 36px/1.2 var(--font-josefin), sans-serif; }
 .tra h2 { font: var(--tua); text-wrap: balance; }
-.tra > p { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 1.65; color: var(--mo); }
+.tra > h2 + p { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 1.65; color: var(--mo); }
 .tra table { width: 100%; margin-top: 26px; border-collapse: collapse; font-size: 16px; }
 .tra th { padding: 0 12px 10px 0; text-align: left; font-size: 14px; font-weight: 600; color: var(--mo); }
 .tra td { padding: 14px 12px 14px 0; border-top: 1px solid color-mix(in srgb, var(--chu) 18%, transparent); vertical-align: baseline; }
@@ -19,7 +19,7 @@
 @media (max-width: 640px) {
   .tra { padding: 40px 20px 44px; }
   .tra h2 { font-size: 27px; }
-  .tra > p { font-size: 15.5px; }
+  .tra > h2 + p { font-size: 15.5px; }
   .tra table, .tra tbody { display: block; }
   .tra thead { display: none; }
   .tra tr { display: grid; grid-template-columns: 92px 1fr; gap: 2px 12px; padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--chu) 18%, transparent); }

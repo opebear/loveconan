@@ -15,7 +15,8 @@
     "ve-hinh": "node scripts/ve-hinh.mjs",
     "anh-chia-se": "node scripts/anh-chia-se.mjs",
     "kiem-video": "node scripts/kiem-video.mjs",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "kiem-css": "node scripts/kiem-css.mjs",
+    "check": "npm run kiem-css && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
     "next": "16.5.2",

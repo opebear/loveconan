@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon, ThreadPin } from "@/components/art";
+import Scene, { hasScene } from "@/components/Scene";
 import { play } from "@/components/sound";
 import { useProgress } from "@/components/progress";
 import type { CaseFile } from "@/data/cases";
@@ -49,7 +50,7 @@ export default function DenBoard({ file }: { file: CaseFile }) {
               return (
                 <li key={e.id} className={`den-file${seen[i] ? " seen" : ""}${e.id === next.id && !done ? " next" : ""}`} style={{ "--x": `${x}px`, "--y": `${y}px`, "--r": `${r}deg` } as React.CSSProperties}>
                   <Link href={`/xem/${e.id}`} onClick={() => play("rustle")}>
-                    <span className="den-photo">{seen[i] && <span className="den-tick">Đã xem</span>}<Icon name={e.icon} size={76} color={seen[i] ? "#e9dcc0" : "#a39a87"} width={2.6} /></span>
+                    <span className="den-photo">{seen[i] && <span className="den-tick">Đã xem</span>}{hasScene(e.id) ? <Scene id={e.id} /> : <Icon name={e.icon} size={76} color="#a39a87" width={2.6} />}</span>
                     <em>Tập {e.number} <span>Bản Nhật {e.jp}</span></em>
                     <b>{e.title}</b>
                     {seen[i] ? <small>Manh mối: {e.note}</small> : <span className="den-redact"><i /><i /><span className="sr">Manh mối đang bị bôi đen</span></span>}

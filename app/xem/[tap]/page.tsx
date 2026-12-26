@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseBanner from "@/components/CaseBanner";
 import EpisodeList from "@/components/EpisodeList";
 import JsonLd from "@/components/JsonLd";
 import KidGuess from "@/components/KidGuess";
@@ -39,13 +40,12 @@ export default async function Watch({ params }: Props) {
   return (
     <main className="watch" data-theme={file.slug}>
       <JsonLd data={episodeData(file, ep)} />
+      <CaseBanner file={file} ep={ep} />
+      <div className="w-grid">
       <div className="w-main">
-        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster id={ep.id} theme={file.slug} alt={`Hình minh họa tập ${ep.number}: ${ep.title}`} /></Player>
+        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster theme={file.slug} /></Player>
         <div className="w-head">
-          <div>
-            <p className="w-no">Tập {ep.number} <span>Bản Nhật {ep.jp}</span></p>
-            <h1>{ep.title}</h1>
-          </div>
+          <p>Vụ {i + 1}/{episodes.length} của {file.name}</p>
           <WatchProgress id={ep.id} />
         </div>
         {file.slug === "kaito-kid" && <KidGuess key={`doan-${ep.id}`} id={ep.id} />}
@@ -75,6 +75,7 @@ export default async function Watch({ params }: Props) {
         <h3>Các tập trong chuyên đề</h3>
         <EpisodeList episodes={episodes} current={ep.id} />
       </section>
+      </div>
     </main>
   );
 }

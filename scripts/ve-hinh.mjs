@@ -2,10 +2,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import canh from "./hinh/canh.mjs";
+import canhDen from "./hinh/canh-den.mjs";
 import canhKid from "./hinh/canh-kid.mjs";
 import canhNhi from "./hinh/canh-nhi.mjs";
 import canhTau from "./hinh/canh-tau.mjs";
+import canhThu from "./hinh/canh-thu.mjs";
 import cua from "./hinh/cua.mjs";
+import doi, { muc, tram } from "./hinh/doi.mjs";
+import the from "./hinh/the.mjs";
 import vat from "./hinh/vat.mjs";
 
 const root = join(import.meta.dirname, "..", "art");
@@ -29,8 +33,12 @@ const style = (s) => {
 };
 
 const sets = [
-  ["canh", { ...canh, ...canhKid, ...canhNhi, ...canhTau }, (s) => `<svg xmlns="http://www.w3.org/2000/svg" id="dong" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">${style(s)}${s}</svg>`],
+  ["canh", { ...canh, ...canhKid, ...canhNhi, ...canhTau, ...canhDen, ...canhThu }, (s) => `<svg xmlns="http://www.w3.org/2000/svg" id="dong" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">${style(s)}${s}</svg>`],
   ["cua", cua, (s) => `<svg viewBox="0 0 496 686" preserveAspectRatio="xMidYMin slice">${s}</svg>`],
+  ["doi", doi, (s) => { const [nen, nv] = s.split("<!--nv-->"); return `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><defs>${tram}</defs>${nen}${muc(nv)}</svg>`; }],
+  // Cùng nhân vật nhưng bỏ nền: người dẫn đường ở các trang, sticker
+  ["nguoi", doi, (s) => { const [nen, nv] = s.split("<!--nv-->"); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 520 800" width="520" height="800"><defs>${tram}</defs>${nen.match(/^<defs>.*?<\/defs>/)?.[0] ?? ""}${muc(nv)}</svg>`; }],
+  ["the", the, (s) => `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">${s}</svg>`],
   ["vat", vat, (s) => `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">${s}</svg>`],
 ];
 for (const [dir, list, wrap] of sets) {
