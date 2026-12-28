@@ -66,7 +66,7 @@ export default function Player({ id, title, parts, children }: { id: string; tit
           ) : seen ? (
             <p>Hết tập. Bạn đã đánh dấu tập này rồi.</p>
           ) : (
-            <><p>Hết tập rồi. Ghi vào sổ thám tử nhé?</p><button type="button" className="btn" onClick={() => setWatched(id, true)}>Đánh dấu đã xem</button></>
+            <><p>Hết tập rồi. Đánh dấu là đã xem nhé?</p><button type="button" className="btn" onClick={() => setWatched(id, true)}>Đánh dấu đã xem</button></>
           )}
         </div>
       )}

@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/art";
+import { Says } from "@/components/Guide";
+import Scene, { hasScene } from "@/components/Scene";
 import { useProgress } from "@/components/progress";
 import { all, norm } from "@/data/all";
 import { cases } from "@/data/cases";
@@ -39,11 +41,12 @@ export default function SearchBox() {
         </div>
       </div>
       <p className="lead" role="status">{list.length === 0 ? "Không có tập nào khớp. Thử gõ ngắn hơn, hoặc bỏ bớt bộ lọc." : `${list.length} tập, xếp theo số tập bản Việt`}</p>
+      {list.length === 0 && <Says who="da">Ngăn này trống. Bạn thử gõ số tập, hoặc hai chữ đầu của tên thôi, cụ tìm lại cho.</Says>}
       <ul className="results">
         {list.map((e) => (
           <li key={e.id}>
             <Link href={`/xem/${e.id}`} className="hit" style={{ "--c": e.color } as React.CSSProperties}>
-              <span className="hit-art"><Icon name={e.icon} size={34} width={3.6} /></span>
+              <span className="hit-art">{hasScene(e.id) ? <Scene id={e.id} /> : <Icon name={e.icon} size={38} width={3.4} />}</span>
               <span className="hit-text">
                 <em>Tập {e.number}<span>Bản Nhật {e.jp}</span></em>
                 <b>{e.title}</b>

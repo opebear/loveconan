@@ -1,6 +1,8 @@
 import Link from "next/link";
+import InstallApp from "@/components/InstallApp";
+import { pageMeta } from "@/data/seo";
 
-export const metadata = { title: "Giới thiệu" };
+export const metadata = pageMeta({ title: "Giới thiệu", description: "LoveConan là web của người hâm mộ Thám tử lừng danh Conan, không chính thức. Video nhúng từ kênh POPS Anime, tiến độ xem chỉ lưu trên máy của bạn.", path: "/gioi-thieu" });
 
 export default function Page() {
   return (
@@ -14,7 +16,8 @@ export default function Page() {
         <h2>Về nội dung</h2>
         <p>Tóm tắt và thông tin nhân vật do chúng tôi tự viết, không sao chép từ nguồn khác và cố ý không tiết lộ diễn biến. Số tập ghi to là số của bản Việt, trùng với tên video; số bản Nhật ghi nhỏ bên cạnh.</p>
         <h2>Về dữ liệu của bạn</h2>
-        <p>Tập đã xem, phiếu chấm và lời đoán chỉ lưu trên trình duyệt của bạn, không gửi đi đâu. Muốn mang sang máy khác thì lấy mã trong <Link href="/so-tham-tu">Sổ thám tử</Link>.</p>
+        <p>Tập đã xem, phiếu chấm và lời đoán chỉ lưu trên trình duyệt của bạn, không gửi đi đâu.</p>
+        <InstallApp />
         <h2>Về bản quyền</h2>
         <p>Tên nhân vật, tên tác phẩm và mọi quyền liên quan thuộc về chủ sở hữu. Nếu bạn là chủ sở hữu và muốn gỡ hoặc chỉnh sửa nội dung, hãy liên hệ qua trang góp ý.</p>
         <p><Link href="/gop-y" className="btn gold">Báo lỗi hoặc góp ý</Link></p>

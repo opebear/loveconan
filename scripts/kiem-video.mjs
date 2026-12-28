@@ -1,10 +1,12 @@
 // Kiểm mọi video trong data/videos.ts: còn mở được, còn cho nhúng, đúng kênh, xem được ở Việt Nam.
+// Kèm theo: ghi ngày đăng thật của từng video vào data/ngay-dang.json, máy tìm kiếm cần ngày này để nhận video.
 // Dùng: npm run kiem-video    Thoát mã 1 nếu có video hỏng. Chạy ở Việt Nam vì YouTube trả kết quả theo nước.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OWNER = "POPS Anime";
-const src = readFileSync(join(import.meta.dirname, "..", "data", "videos.ts"), "utf8");
+const data = join(import.meta.dirname, "..", "data"), dateFile = join(data, "ngay-dang.json");
+const src = readFileSync(join(data, "videos.ts"), "utf8"), dates = JSON.parse(readFileSync(dateFile, "utf8"));
 const where = new Map();
 let card = "";
 for (const line of src.split("\n")) {
@@ -24,6 +26,7 @@ async function check(id) {
       if (get(/"playableInEmbed":(true|false)/) !== "true") return "cấm nhúng";
       if (get(/"ownerChannelName":"([^"]*)"/) !== OWNER) return "không phải kênh " + OWNER;
       if (countries && !countries.includes('"VN"')) return "không xem được ở Việt Nam";
+      dates[id] = get(/"uploadDate":"([^"]+)"/) ?? dates[id];
       return "";
     } catch (e) {
       if (turn) return `chưa kiểm được (${e.message})`;
@@ -38,5 +41,8 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     if (why) bad.push(`${where.get(id).join(", ")}: ${why}  https://www.youtube.com/watch?v=${id}`);
   }
 }));
+writeFileSync(dateFile, JSON.stringify(Object.fromEntries([...where.keys()].sort().filter((id) => dates[id]).map((id) => [id, dates[id]])), null, 2) + "\n");
+const undated = [...where.keys()].filter((id) => !dates[id]);
+if (undated.length) console.log(`Chưa lấy được ngày đăng của ${undated.length} video: ${undated.join(", ")}`);
 console.log(`Đã kiểm ${where.size} video, hỏng ${bad.length}.`);
 if (bad.length) { console.log(bad.sort().join("\n")); process.exitCode = 1; }

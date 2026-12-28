@@ -78,32 +78,3 @@ export function setGuess(id: string, g: Guess | null) {
   if (g) v[id] = g; else delete v[id];
   save(KEYS.guesses, v);
 }
-
-// Mã chuyển sổ sang máy khác: "LC1." + JSON mã hóa base64url
-const PREFIX = "LC1.";
-export function exportCode() {
-  const { watched, last, parts, votes, guesses } = get();
-  const bytes = new TextEncoder().encode(JSON.stringify({ w: watched, l: last, p: parts, v: votes, g: guesses }));
-  return PREFIX + btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
-}
-
-// Gộp sổ từ mã vào sổ trên máy này, không xóa gì đang có. Trả về số tập đã xem mới thêm, hoặc null nếu mã hỏng.
-export function importCode(code: string): number | null {
-  const raw = code.replace(/\s/g, "");
-  if (!raw.startsWith(PREFIX)) return null;
-  try {
-    const bin = atob(raw.slice(PREFIX.length).replaceAll("-", "+").replaceAll("_", "/"));
-    const d = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))) as Record<string, unknown>;
-    if (!d || !Array.isArray(d.w)) return null;
-    const now = get(), watched = cleanWatched([...now.watched, ...d.w]);
-    put(KEYS.watched, watched);
-    put(KEYS.parts, { ...now.parts, ...cleanParts(d.p) });
-    put(KEYS.votes, { ...now.votes, ...cleanVotes(d.v) });
-    put(KEYS.guesses, { ...now.guesses, ...cleanGuesses(d.g) });
-    if (typeof d.l === "string") put(KEYS.last, d.l);
-    emit();
-    return watched.length - now.watched.length;
-  } catch {
-    return null;
-  }
-}

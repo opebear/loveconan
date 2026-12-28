@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Icon, ThreadPin } from "@/components/art";
+import Scene, { hasScene } from "@/components/Scene";
 import { play } from "@/components/sound";
 import { setHide, useProgress } from "@/components/progress";
 import type { CaseFile } from "@/data/cases";
@@ -48,7 +49,7 @@ export default function RanBoard({ file }: { file: CaseFile }) {
                   <Link href={`/xem/${e.id}`} onClick={() => play("rustle")}>
                     <i>Tập {e.number}</i>
                     <span className="ran-jp">Bản Nhật {e.jp}</span>
-                    <span className="ran-stamp"><span><Icon name={e.icon} size={32} color="#fff" width={3.6} /></span></span>
+                    <span className="ran-stamp">{hasScene(e.id) ? <Scene id={e.id} /> : <span><Icon name={e.icon} size={32} color="#fff" width={3.6} /></span>}</span>
                     {seen && <span className="ran-mark">Đã xem</span>}
                     <b>{e.title}</b>
                     <small>{hide && !seen ? e.teaser ?? "Đang giấu" : e.note}</small>

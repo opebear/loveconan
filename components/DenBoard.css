@@ -7,13 +7,17 @@
 .den-file a { position: relative; display: block; padding: 10px 10px 14px; background: #d9cdb2; color: #1c1a17; box-shadow: 0 16px 30px #000b; transition: translate 0.25s, scale 0.25s; }
 .den-file a:hover, .den-file a:focus-visible { translate: 0 -6px; scale: 1.04; }
 .den-file a:focus-visible, .den-file.next a { outline: 3px solid #e8b34a; outline-offset: 3px; }
-.den-photo { height: 124px; display: grid; place-items: center; background: #16171b; }
-.den-file.seen .den-photo { background: radial-gradient(circle, #4b3a24, #16171b 78%); }
+.den-photo { height: 124px; display: grid; place-items: center; overflow: hidden; background: #16171b; }
+/* Ảnh hồ sơ: chưa xem thì như ảnh cũ ngả nâu, trỏ vào hoặc xem rồi thì hiện màu */
+.den-photo picture { width: 100%; height: 100%; }
+.den-photo .scene { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(0.45) brightness(0.92); transition: filter 0.35s, scale 0.35s; }
+.den-file.seen .scene, .den-file a:is(:hover, :focus-visible) .scene { filter: none; }
+.den-file a:is(:hover, :focus-visible) .scene { scale: 1.05; }
 .den-file em { display: block; margin-top: 9px; font: 600 13px var(--font-oswald), sans-serif; letter-spacing: 0.5px; text-transform: uppercase; color: #a3121f; }
 .den-file em { display: flex; justify-content: space-between; gap: 8px; }
 .den-file em span { color: #6b5d45; text-transform: none; letter-spacing: 0; }
 .den-file b { text-wrap: balance; }
-.den-tick { position: absolute; left: 16px; top: 104px; padding: 2px 9px; background: #e9dcc0; color: #23634b; font-size: 12px; font-weight: 800; }
+.den-tick { position: absolute; z-index: 1; left: 16px; top: 104px; padding: 2px 9px; background: #e9dcc0; color: #23634b; font-size: 12px; font-weight: 800; }
 .den-file b { display: block; font-size: 15px; line-height: 1.3; }
 .den-file small { display: block; margin-top: 5px; font-size: 13px; color: #4d4333; }
 .den-redact { display: flex; gap: 5px; margin-top: 8px; }
@@ -52,5 +56,5 @@
   .den-files::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 20px; width: 4px; margin-left: -2px; background: #d3202e; box-shadow: 3px 6px 5px #0007; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .den-cta, .den-file a, .den-live { transition: none; }
+  .den-cta, .den-file a, .den-live, .den-photo .scene { transition: none; }
 }

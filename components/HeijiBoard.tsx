@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Scene from "@/components/Scene";
 import { play } from "@/components/sound";
 import { useProgress, vote, type Side } from "@/components/progress";
 import type { CaseFile } from "@/data/cases";
@@ -50,6 +51,7 @@ export default function HeijiBoard({ file }: { file: CaseFile }) {
             <li key={e.id} className={`${seen ? "seen" : ""}${e.id === next.id && !done ? " next" : ""}`}>
               <div className="hei-ticket">
                 <Link href={`/xem/${e.id}`}>
+                  <span className="hei-window"><Scene id={e.id} /></span>
                   <i>{e.number}</i>
                   <span className="hei-jp">Bản Nhật {e.jp}</span>
                   <b>{e.title}</b>

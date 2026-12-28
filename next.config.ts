@@ -7,6 +7,7 @@ const basePath = process.env.PAGES_BASE_PATH ?? (process.env.GITHUB_ACTIONS && !
 const nextConfig: NextConfig = {
   output: "export", // xuất trang tĩnh ra thư mục out/ cho GitHub Pages
   basePath,
+  env: { BASE_PATH: basePath }, // cho ảnh trong public/ gọi bằng thẻ img
   images: { unoptimized: true },
   allowedDevOrigins: ["172.28.240.1"],
   /* config options here */

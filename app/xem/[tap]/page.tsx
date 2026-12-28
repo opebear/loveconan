@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseBanner from "@/components/CaseBanner";
 import EpisodeList from "@/components/EpisodeList";
+import JsonLd from "@/components/JsonLd";
 import KidGuess from "@/components/KidGuess";
 import Player from "@/components/Player";
 import Poster from "@/components/Poster";
 import WatchExtras from "@/components/WatchExtras";
 import WatchProgress from "@/components/WatchProgress";
+import { byId } from "@/data/all";
 import { cases, caseOfEpisode } from "@/data/cases";
 import { duration } from "@/data/episodes";
 import { people } from "@/data/people";
+import { episodeData, episodeMeta } from "@/data/seo";
 import "@/components/Watch.css";
 
 type Props = { params: Promise<{ tap: string }> };
@@ -20,7 +24,7 @@ export const generateStaticParams = () => cases.flatMap((c) => c.episodes.map((e
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tap } = await params;
   const file = caseOfEpisode(tap), ep = file?.episodes.find((e) => e.id === tap);
-  return file && ep ? { title: `Tập ${ep.number}: ${ep.title}`, description: `Xem tập ${ep.number} Thám tử lừng danh Conan (bản Nhật ${ep.jp}), chuyên đề ${file.name}.` } : {};
+  return file && ep ? episodeMeta(file, ep) : {};
 }
 
 export default async function Watch({ params }: Props) {
@@ -30,17 +34,18 @@ export default async function Watch({ params }: Props) {
   const { episodes } = file;
   const i = episodes.findIndex((e) => e.id === tap);
   const ep = episodes[i], prev = episodes[i - 1], next = episodes[i + 1];
-  const debut = people.filter((p) => p.first === ep.id);
+  // Một tập có thể nằm ở hai chuyên đề: so theo video đầu tiên, không so theo mã tập
+  const debut = people.filter((p) => p.first && byId.get(p.first)?.parts[0]?.[1] === ep.parts[0]?.[1]);
 
   return (
     <main className="watch" data-theme={file.slug}>
+      <JsonLd data={episodeData(file, ep)} />
+      <CaseBanner file={file} ep={ep} />
+      <div className="w-grid">
       <div className="w-main">
         <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster theme={file.slug} /></Player>
         <div className="w-head">
-          <div>
-            <p className="w-no">Tập {ep.number} <span>Bản Nhật {ep.jp}</span></p>
-            <h1>{ep.title}</h1>
-          </div>
+          <p>Vụ {i + 1}/{episodes.length} của {file.name}</p>
           <WatchProgress id={ep.id} />
         </div>
         {file.slug === "kaito-kid" && <KidGuess key={`doan-${ep.id}`} id={ep.id} />}
@@ -70,6 +75,7 @@ export default async function Watch({ params }: Props) {
         <h3>Các tập trong chuyên đề</h3>
         <EpisodeList episodes={episodes} current={ep.id} />
       </section>
+      </div>
     </main>
   );
 }
