@@ -9,6 +9,7 @@ import canhTau from "./hinh/canh-tau.mjs";
 import canhThu from "./hinh/canh-thu.mjs";
 import cua from "./hinh/cua.mjs";
 import doi, { muc, tram } from "./hinh/doi.mjs";
+import hangXom, { muc as mucHx, tram as tramHx } from "./hinh/hang-xom.mjs";
 import the from "./hinh/the.mjs";
 import vat from "./hinh/vat.mjs";
 
@@ -38,6 +39,8 @@ const sets = [
   ["doi", doi, (s) => { const [nen, nv] = s.split("<!--nv-->"); return `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><defs>${tram}</defs>${nen}${muc(nv)}</svg>`; }],
   // Cùng nhân vật nhưng bỏ nền: người dẫn đường ở các trang, sticker
   ["nguoi", doi, (s) => { const [nen, nv] = s.split("<!--nv-->"); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 520 800" width="520" height="800"><defs>${tram}</defs>${nen.match(/^<defs>.*?<\/defs>/)?.[0] ?? ""}${muc(nv)}</svg>`; }],
+  // Lớp "mat", "dieu", "khoi" trong hình chuyển động nhờ PersonCard.css
+  ["hang-xom", hangXom, (s) => { const [nen, nv] = s.split("<!--nv-->"); return `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><defs>${tramHx}</defs>${nen}${mucHx(nv)}</svg>`; }],
   ["the", the, (s) => `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">${s}</svg>`],
   ["vat", vat, (s) => `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">${s}</svg>`],
 ];

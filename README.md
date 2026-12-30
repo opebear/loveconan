@@ -77,7 +77,7 @@ Số tập bản Việt trên thẻ tự suy ra từ danh sách này. Sửa xong
 
 **Thêm hình cho tập.** Mỗi cảnh là một hàm trong `scripts/hinh/canh*.mjs` (mỗi chuyên đề một tệp), khung 1600x900, đặt tên theo mã tập. Chạy `npm run ve-hinh`, rồi thêm một dòng vào `components/Scene.tsx`. Muốn cảnh chuyển động ở banner thì gắn lớp `fx-*` (tuyết, mưa, lửa, khói, đèn...), danh sách ở đầu `scripts/ve-hinh.mjs`. Riêng vé tàu ở chuyên đề Hattori Heiji dùng sáu ga của một tuyến tàu tự nghĩ ra (`scripts/hinh/canh-tau.mjs`), xếp theo thứ tự vé, không minh họa nội dung tập. Phần cảnh lộ ra trong banner chỉnh ở `focus` trong `components/CaseBanner.tsx`. Tập chưa có cảnh thì tự dùng biểu tượng, banner chỉ có chữ.
 
-**Văn phòng Ngõ Nhỏ.** Tám nhân vật riêng của web (Vện, Than, Rằm, Cốm, Cam, Mây, Sương, Đá), không có trong truyện. Mỗi chuyên đề có một người dẫn đường nói theo số vụ đã xem (`components/Guide.tsx`). Lời giới thiệu và lời thoại ở `data/crew.ts`, hình ở `scripts/hinh/doi.mjs`.
+**Văn phòng Ngõ Nhỏ.** Tám nhân vật riêng của web (Vện, Than, Rằm, Cốm, Cam, Mây, Sương, Đá), không có trong truyện. Mỗi chuyên đề có một người dẫn đường nói theo số vụ đã xem (`components/Guide.tsx`). Lời giới thiệu và lời thoại ở `data/crew.ts`, hình ở `scripts/hinh/doi.mjs`. **Hàng xóm Ngõ Nhỏ** là tám người sống quanh văn phòng (Bà Sáu, Tín, Thoa, Bác Lực, Na, Khải, Vy, Ông Tư), chỉ có ở trang Nhân vật: lời giới thiệu ở `neighbors` trong `data/crew.ts`, hình ở `scripts/hinh/hang-xom.mjs`.
 
 **Thay hình thẻ nhân vật.** Đặt ảnh bạn có quyền dùng vào `public/anh-nhan-vat/`, tên theo `art` trong `data/people.ts`, ví dụ `conan.webp` (nhận webp, jpg, png; tỷ lệ đứng khoảng 3:4, rộng từ 600 px). Dựng lại là thẻ tự dùng ảnh đó. Chưa có ảnh thì thẻ dùng hình biểu trưng ở `scripts/hinh/the.mjs`.
 
@@ -102,7 +102,7 @@ Trang nằm trong thư mục con của `github.io` nên `robots.txt` đặt ở 
 ```
 app/                  các trang: cửa vào, ho-so/[slug], xem/[tap], nhan-vat, tim-kiem, ...
 components/           giao diện từng chuyên đề (*Board.tsx), khung xem (Player.tsx), tiến độ (progress.ts)
-art/                  hình minh họa: cảnh từng tập (canh), cửa trang chủ (cua), thẻ nhân vật (the), nhân vật riêng của web (doi, bản bỏ nền: nguoi), con trỏ (con-tro)
+art/                  hình minh họa: cảnh từng tập (canh), cửa trang chủ (cua), thẻ nhân vật (the), nhân vật riêng của web (doi, bản bỏ nền: nguoi; hàng xóm: hang-xom), con trỏ (con-tro)
 data/                 chuyên đề (cases.ts), video (videos.ts), nhân vật, thông tin trang
 public/sw.js          cho phép mở trang khi mất mạng
 public/chia-se/       ảnh xem trước khi chia sẻ link

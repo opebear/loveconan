@@ -28,6 +28,19 @@
 .pc-turn { align-self: flex-start; margin-top: 6px; padding: 6px 16px; border: 1.5px solid #ffffff80; border-radius: 99px; font-size: 14px; font-weight: 600; transition: background 0.2s; }
 .pc-turn:hover { background: #ffffff24; }
 .pcs .pc-front:focus-visible { outline-offset: 4px; }
+.pc-back > .pc-turn:last-child:not(.pc-links + .pc-turn) { margin-top: auto; } /* thẻ không có liên kết: nút vẫn nằm sát đáy */
+
+/* Hàng xóm Ngõ Nhỏ: chớp mắt, diều bay, khói trà */
+@media (prefers-reduced-motion: no-preference) {
+  .pc-art .mat { animation: pc-chop 5.2s infinite; }
+  .pc:nth-child(2n) .pc-art .mat { animation-delay: -1.7s; }
+  .pc:nth-child(3n) .pc-art .mat { animation-delay: -3.1s; }
+  .pc-art .dieu { transform-origin: 486px 400px; animation: pc-bay 3.4s ease-in-out infinite alternate; }
+  .pc-art .khoi { animation: pc-khoi 3s ease-in-out infinite alternate; }
+}
+@keyframes pc-chop { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.06); } }
+@keyframes pc-bay { from { transform: rotate(-5deg); } to { transform: rotate(6deg) translateY(-8px); } }
+@keyframes pc-khoi { to { transform: translate(8px, -10px); opacity: 0.4; } }
 
 @media (max-width: 1279px) { .pcs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 940px) { .pcs { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; } }
