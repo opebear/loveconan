@@ -25,3 +25,23 @@ export const crew: Guide[] = [
   { name: "Đá", kind: "Rùa", role: "Thủ thư, tra cứu", art: "da", color: "#5c6b35", href: "/tim-kiem", to: "Nhờ Đá tìm tập",
     blurb: "Tìm gì cũng ra, miễn là bạn chờ được. Ngăn tủ số 12 đã khóa từ lâu, hỏi thì cụ chỉ cười." },
 ];
+
+// Hàng xóm Ngõ Nhỏ: tám người sống quanh văn phòng, cũng là nhân vật riêng của web. Hình ở scripts/hinh/hang-xom.mjs.
+export const neighbors: Pick<Guide, "name" | "role" | "blurb" | "color" | "art">[] = [
+  { name: "Bà Sáu", role: "Bán trà đầu ngõ", art: "sau", color: "#7b4a63",
+    blurb: "Ngồi một chỗ mà biết hết chuyện cả ngõ. Ai hỏi gì bà cũng cười, rót trà trước rồi mới kể." },
+  { name: "Tín", role: "Giao báo buổi sớm", art: "tin", color: "#24508f",
+    blurb: "Đạp xe qua từng cửa lúc trời còn tối. Tin nóng mấy cũng giao đúng giờ, chỉ hay giao nhầm nhà." },
+  { name: "Thoa", role: "Sửa đồng hồ", art: "thoa", color: "#23616a",
+    blurb: "Nghe tiếng tích tắc là đoán được đồng hồ chạy sai mấy phút. Đồng hồ của chính mình thì luôn chậm." },
+  { name: "Bác Lực", role: "Gác ngõ ban đêm", art: "luc", color: "#39427a",
+    blurb: "Đi ba vòng mỗi tối, đèn pin luôn đầy. Tiếng động lạ nào rồi cũng hóa ra là mèo." },
+  { name: "Na", role: "Thả diều, đếm mây", art: "na", color: "#2f7fa8",
+    blurb: "Bảy tuổi, rụng một răng cửa. Đứng thấp nên hay thấy những thứ người lớn bỏ qua." },
+  { name: "Khải", role: "Chụp ảnh dạo", art: "khai", color: "#7a1c26",
+    blurb: "Trông như đang ngủ gật, vậy mà chưa lỡ khoảnh khắc nào. Ảnh rửa xong mới biết mình đã chụp gì." },
+  { name: "Vy", role: "Gánh hoa buổi sớm", art: "vy", color: "#1f6f68",
+    blurb: "Nhớ khách theo loại hoa họ mua. Ai bỗng đổi hoa là Vy biết ngay có chuyện." },
+  { name: "Ông Tư", role: "Thợ khóa", art: "tu", color: "#8a3f52",
+    blurb: "Mở được mọi ổ khóa trong ngõ, nhưng lần nào cũng gõ cửa trước. Chìa nhà mình thì hay để quên." },
+];

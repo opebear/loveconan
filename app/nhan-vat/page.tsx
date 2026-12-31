@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { inlineArt } from "@/components/inlineArt";
 import PersonCard from "@/components/PersonCard";
 import { byId } from "@/data/all";
-import { crew } from "@/data/crew";
+import { crew, neighbors } from "@/data/crew";
 import { people } from "@/data/people";
 import { pageMeta } from "@/data/seo";
 
@@ -25,6 +25,13 @@ export default function Page() {
         <p>Tám người dẫn đường của LoveConan, mỗi người trông một góc của trang. Đây là nhân vật riêng của web, không có trong truyện.</p>
         <ul className="pcs">
           {crew.map((g) => <PersonCard key={g.name} name={g.name} alias={g.kind} role={g.role} blurb={g.blurb} color={g.color} art={inlineArt(`doi/${g.art}`)} links={[{ href: g.href, text: g.to }]} />)}
+        </ul>
+      </section>
+      <section className="pc-group" aria-labelledby="hang-xom">
+        <h2 id="hang-xom">Hàng xóm Ngõ Nhỏ</h2>
+        <p>Tám người sống quanh văn phòng, mỗi người biết một mẩu chuyện. Đây cũng là nhân vật riêng của web, không có trong truyện.</p>
+        <ul className="pcs">
+          {neighbors.map((n) => <PersonCard key={n.name} name={n.name} alias="" role={n.role} blurb={n.blurb} color={n.color} art={inlineArt(`hang-xom/${n.art}`)} links={[]} />)}
         </ul>
       </section>
       <section className="pc-group" aria-labelledby="trong-truyen">
