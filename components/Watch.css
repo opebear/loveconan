@@ -28,6 +28,7 @@
 .w-source { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; font-size: 14.5px; color: var(--soft); }
 .w-source a { text-decoration: underline; text-underline-offset: 4px; }
 .w-source a:hover { color: var(--ink); }
+.w-source button { border: 0; padding: 0; font-weight: 700; color: var(--hot); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Dãy nút phần */
 .w-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }

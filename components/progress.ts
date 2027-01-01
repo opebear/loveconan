@@ -1,14 +1,14 @@
 "use client";
-// Tiến độ xem, phần đang xem, phiếu chấm, lời đoán và tùy chọn; lưu trên trình duyệt của người xem (localStorage), không cần máy chủ
+// Tiến độ xem, phần đang xem, giây đang xem, phiếu chấm, lời đoán và tùy chọn; lưu trên trình duyệt của người xem (localStorage), không cần máy chủ
 import { useSyncExternalStore } from "react";
 
 export type Side = "dong" | "tay";
 export type Mark = "" | "trung" | "gan" | "truot";
 export type Guess = { way: string; text: string; mark: Mark };
-type Snap = { watched: string[]; last: string | null; parts: Record<string, number>; votes: Record<string, Side>; guesses: Record<string, Guess>; hide: boolean };
+type Snap = { watched: string[]; last: string | null; parts: Record<string, number>; times: Record<string, number>; votes: Record<string, Side>; guesses: Record<string, Guess>; hide: boolean };
 
-const KEYS = { watched: "loveconan:watched", last: "loveconan:last", parts: "loveconan:parts", votes: "loveconan:votes", guesses: "loveconan:guesses", hide: "loveconan:hide" };
-const EMPTY: Snap = { watched: [], last: null, parts: {}, votes: {}, guesses: {}, hide: true };
+const KEYS = { watched: "loveconan:watched", last: "loveconan:last", parts: "loveconan:parts", times: "loveconan:times", votes: "loveconan:votes", guesses: "loveconan:guesses", hide: "loveconan:hide" };
+const EMPTY: Snap = { watched: [], last: null, parts: {}, times: {}, votes: {}, guesses: {}, hide: true };
 
 let snap: Snap | null = null;
 const subs = new Set<() => void>();
@@ -33,6 +33,7 @@ const read = (): Snap => {
       watched: cleanWatched(json(KEYS.watched)),
       last: localStorage.getItem(KEYS.last),
       parts: cleanParts(json(KEYS.parts)),
+      times: cleanParts(json(KEYS.times)),
       votes: cleanVotes(json(KEYS.votes)),
       guesses: cleanGuesses(json(KEYS.guesses)),
       hide: localStorage.getItem(KEYS.hide) !== "0", // mặc định giấu tình tiết
@@ -63,6 +64,13 @@ export function setWatched(id: string, on: boolean) {
 
 export const setLast = (id: string) => save(KEYS.last, id);
 export const setPart = (id: string, i: number) => save(KEYS.parts, { ...get().parts, [id]: i });
+// Giây đang xem dở của từng video (khóa là mã YouTube); 0 là xóa
+export function setTime(yt: string, sec: number) {
+  const t = { ...get().times }, s = Math.floor(sec);
+  if ((t[yt] ?? 0) === s) return;
+  if (s > 0) t[yt] = s; else delete t[yt];
+  save(KEYS.times, t);
+}
 export const setHide = (on: boolean) => save(KEYS.hide, on ? "1" : "0");
 
 // Bấm lại đúng bên đã chấm thì rút phiếu

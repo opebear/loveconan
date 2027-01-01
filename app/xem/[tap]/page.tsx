@@ -43,7 +43,8 @@ export default async function Watch({ params }: Props) {
       <CaseBanner file={file} ep={ep} />
       <div className="w-grid">
       <div className="w-main">
-        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}><Poster theme={file.slug} /></Player>
+        <Player key={ep.id} id={ep.id} title={ep.title} parts={ep.parts}
+          after={next ? { href: `/xem/${next.id}`, title: `Vụ kế: ${next.title}.`, label: "Xem vụ kế" } : { href: `/ho-so/${file.slug}`, title: `Đây là vụ cuối của ${file.name}.`, label: "Về chuyên đề" }}><Poster theme={file.slug} /></Player>
         <div className="w-head">
           <p>Vụ {i + 1}/{episodes.length} của {file.name}</p>
           <WatchProgress id={ep.id} />

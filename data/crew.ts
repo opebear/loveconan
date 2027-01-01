@@ -26,7 +26,7 @@ export const crew: Guide[] = [
     blurb: "Tìm gì cũng ra, miễn là bạn chờ được. Ngăn tủ số 12 đã khóa từ lâu, hỏi thì cụ chỉ cười." },
 ];
 
-// Hàng xóm Ngõ Nhỏ: tám người sống quanh văn phòng, cũng là nhân vật riêng của web. Hình ở scripts/hinh/hang-xom.mjs.
+// Hàng xóm Ngõ Nhỏ: tám người sống quanh văn phòng, cũng là nhân vật riêng của web. Hiện không hiện ở trang nào (31/12/2026). Hình ở scripts/hinh/hang-xom.mjs.
 export const neighbors: Pick<Guide, "name" | "role" | "blurb" | "color" | "art">[] = [
   { name: "Bà Sáu", role: "Bán trà đầu ngõ", art: "sau", color: "#7b4a63",
     blurb: "Ngồi một chỗ mà biết hết chuyện cả ngõ. Ai hỏi gì bà cũng cười, rót trà trước rồi mới kể." },

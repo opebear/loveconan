@@ -16,7 +16,7 @@ export default function Page() {
         <h2>Về nội dung</h2>
         <p>Tóm tắt và thông tin nhân vật do chúng tôi tự viết, không sao chép từ nguồn khác và cố ý không tiết lộ diễn biến. Số tập ghi to là số của bản Việt, trùng với tên video; số bản Nhật ghi nhỏ bên cạnh.</p>
         <h2>Về dữ liệu của bạn</h2>
-        <p>Tập đã xem, phiếu chấm và lời đoán chỉ lưu trên trình duyệt của bạn, không gửi đi đâu.</p>
+        <p>Tập đã xem, chỗ đang xem dở, phiếu chấm và lời đoán chỉ lưu trên trình duyệt của bạn, không gửi đi đâu.</p>
         <InstallApp />
         <h2>Về bản quyền</h2>
         <p>Tên nhân vật, tên tác phẩm và mọi quyền liên quan thuộc về chủ sở hữu. Nếu bạn là chủ sở hữu và muốn gỡ hoặc chỉnh sửa nội dung, hãy liên hệ qua trang góp ý.</p>
