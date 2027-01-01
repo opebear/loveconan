@@ -7,4 +7,6 @@ export const site = {
   google: "",
   // Điền email nhận góp ý/báo lỗi vào đây (để trống thì nút sẽ sao chép nội dung thư)
   email: "",
+  // Chưa có email thì góp ý mở thành Issue ở đây (người gửi cần tài khoản GitHub)
+  issues: "https://github.com/opebear/loveconan/issues/new",
 };

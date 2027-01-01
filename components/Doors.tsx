@@ -3,6 +3,7 @@ import Link from "next/link";
 import { byId } from "@/data/all";
 import { cases } from "@/data/cases";
 import { useProgress } from "@/components/progress";
+import Tonight from "@/components/Tonight";
 import "./Doors.css";
 
 const doors = [
@@ -46,6 +47,7 @@ export default function Doors({ art }: { art: Record<string, string> }) {
           <Link href="/tim-kiem" className="tile dark"><small>Đã biết muốn xem gì?</small><b>Tìm theo tên hoặc số tập</b></Link>
         )}
         <Link href="/xem/1" className="tile gold"><small>Chưa xem bao giờ?</small><b>Bắt đầu với tập 1</b></Link>
+        <Tonight />
       </section>
     </main>
   );

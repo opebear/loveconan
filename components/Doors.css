@@ -33,18 +33,32 @@
 @keyframes door-smoke { to { transform: translate(-10px, -9px); } }
 @keyframes door-wheel { to { transform: rotate(360deg); } }
 
-.hub-foot { display: flex; align-items: center; gap: 24px; min-height: 150px; padding: 24px 36px; }
+.hub-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; min-height: 150px; padding: 24px 36px; }
 .hub-foot h1 { flex: 0 0 440px; text-wrap: balance; font-size: 30px; line-height: 1.25; font-weight: 800; }
 .tile { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border-radius: 8px; transition: filter 0.2s, translate 0.2s; }
 .tile small { font-size: 14px; }
 .tile b { font-size: 17px; }
 .tile.dark { background: #1b1d24; }
 .tile.dark small { color: #a9afbd; }
+.tile.alt { background: #262a35; }
+.tile.alt small { color: #a9afbd; }
 .tile.gold { background: #e9c46a; color: #1b1506; }
 a.tile:hover { filter: brightness(1.1); translate: 0 -2px; }
 
-@media (max-width: 900px) {
-  .hub-foot { flex-wrap: wrap; }
+button.tile { border: 0; text-align: left; }
+button.tile:hover { filter: brightness(1.25); translate: 0 -2px; }
+.hub-foot :focus-visible { outline: 3px solid #ffd98a; outline-offset: 3px; }
+.tonight { flex-basis: 100%; display: grid; gap: 14px; padding: 20px 22px; border-radius: 8px; background: #1b1d24; }
+.tonight-times { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tonight-times p { margin-right: 8px; font-weight: 700; }
+.tonight-times button { padding: 8px 16px; border: 1.5px solid #ffffff55; border-radius: 99px; }
+.tonight-times button[aria-pressed="true"] { background: #e9c46a; border-color: #e9c46a; color: #1b1506; font-weight: 700; }
+.tonight-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.tonight-pick div { flex: 1 1 260px; display: grid; }
+.tonight-pick small { color: #a9afbd; }
+.tonight-pick span { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 1150px) {
   .hub-foot h1 { flex-basis: 100%; font-size: 26px; }
 }
 /* Máy tính bảng: sáu cửa một hàng thì quá hẹp cho chữ, xếp hai hàng ba cửa */

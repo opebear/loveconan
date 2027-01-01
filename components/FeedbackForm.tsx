@@ -8,6 +8,7 @@ export default function FeedbackForm() {
   const [ep, setEp] = useState(all[0].id);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState("");
+  const [issue, setIssue] = useState("");
   const send = async () => {
     const e = all.find((x) => x.id === ep)!;
     const body = `Loại: ${kind}\nHồ sơ: ${e.caseName} · Tập ${e.number} (${e.title})\n\n${text}`;
@@ -15,8 +16,11 @@ export default function FeedbackForm() {
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Góp ý: " + kind)}&body=${encodeURIComponent(body)}`;
       return;
     }
-    try { await navigator.clipboard.writeText(body); setMsg("Chưa cài email nhận góp ý nên mình đã sao chép nội dung thư vào bộ nhớ tạm. Bạn hãy gửi cho quản trị viên."); }
-    catch { setMsg("Chưa cài email nhận góp ý. Hãy tự sao chép nội dung dưới đây:\n\n" + body); }
+    const url = `${site.issues}?title=${encodeURIComponent(`Góp ý: ${kind}, tập ${e.number}`)}&body=${encodeURIComponent(body)}`;
+    setIssue(url);
+    window.open(url, "_blank", "noopener");
+    try { await navigator.clipboard.writeText(body); setMsg("Đã mở phiếu góp ý trên GitHub, bạn bấm Submit để gửi. Không có tài khoản GitHub thì nội dung đã được sao chép, hãy gửi cho quản trị viên."); }
+    catch { setMsg("Đã mở phiếu góp ý trên GitHub, bạn bấm Submit để gửi. Không có tài khoản GitHub thì tự sao chép nội dung dưới đây:\n\n" + body); }
   };
   return (
     <form className="sheet form" onSubmit={(e) => { e.preventDefault(); send(); }}>
@@ -31,10 +35,10 @@ export default function FeedbackForm() {
         </select>
       </label>
       <label>Nội dung
-        <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder="Mô tả ngắn điều bạn muốn báo..." required />
+        <textarea rows={5} maxLength={1500} value={text} onChange={(e) => setText(e.target.value)} placeholder="Mô tả ngắn điều bạn muốn báo..." required />
       </label>
-      <button className="btn gold" type="submit">Tạo thư góp ý</button>
-      {msg && <p className="msg">{msg}</p>}
+      <button className="btn gold" type="submit">{site.email ? "Tạo thư góp ý" : "Gửi góp ý trên GitHub"}</button>
+      {msg && <p className="msg" role="status">{msg}{issue && <> <a href={issue} target="_blank" rel="noreferrer">Chưa thấy trang mới? Bấm vào đây.</a></>}</p>}
     </form>
   );
 }
